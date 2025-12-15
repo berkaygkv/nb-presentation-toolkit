@@ -1,74 +1,129 @@
 /* rise-kit Theme
- * Dark Modern — Indigo/Purple/Pink gradient accents
+ * Neova Sigorta Brand — Corporate Teal
  * ================================================== */
 
 /* Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* CSS Variables */
+/* CSS Variables — Neova Brand Tokens */
 :root {
-  /* Background */
-  --bg-dark: #0f0f1a;
-  --bg-card: #1e1e2e;
-  --bg-elevated: #2a2a3e;
+  /* ========== BRAND COLORS ========== */
+  /* Primary: Neova Teal (from logo) */
+  --neova-teal: #007575;
+  --neova-teal-light: #009999;
+  --neova-teal-dark: #005757;
+  --neova-teal-50: rgba(0, 117, 117, 0.08);
+  --neova-teal-100: rgba(0, 117, 117, 0.15);
 
-  /* Accent Colors */
-  --accent-indigo: #6366f1;
-  --accent-purple: #a855f7;
-  --accent-pink: #ec4899;
+  /* Secondary: Professional Gold */
+  --neova-gold: #c9a227;
+  --neova-gold-light: #e0b82f;
+  --neova-gold-dark: #a8871f;
 
-  /* Text */
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  /* Neutral: Slate */
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
 
-  /* Gradients */
-  --gradient-accent: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple), var(--accent-pink));
-  --gradient-subtle: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+  /* ========== BACKGROUNDS (Dark with teal undertone) ========== */
+  --bg-base: #0a1212;
+  --bg-surface: #101a1a;
+  --bg-card: #142020;
+  --bg-elevated: #1a2828;
+  --bg-overlay: #203030;
 
-  /* Typography */
+  /* ========== ACCENT COLORS (mapped for compatibility) ========== */
+  --accent-primary: var(--neova-teal);
+  --accent-primary-light: var(--neova-teal-light);
+  --accent-primary-dark: var(--neova-teal-dark);
+  --accent-secondary: var(--neova-gold);
+
+  /* Legacy aliases */
+  --accent-indigo: var(--neova-teal);
+  --accent-cyan: var(--neova-teal);
+  --accent-purple: var(--neova-teal-light);
+  --accent-fuchsia: var(--neova-teal-light);
+  --accent-pink: var(--neova-gold);
+  --accent-amber: var(--neova-gold);
+
+  --indigo-400: var(--neova-teal-light);
+  --indigo-500: var(--neova-teal);
+  --indigo-600: var(--neova-teal-dark);
+  --purple-400: var(--neova-teal-light);
+  --purple-500: var(--neova-teal);
+  --purple-600: var(--neova-teal-dark);
+  --pink-400: var(--neova-gold-light);
+  --pink-500: var(--neova-gold);
+  --pink-600: var(--neova-gold-dark);
+  --cyan-400: var(--neova-teal-light);
+  --cyan-500: var(--neova-teal);
+  --cyan-600: var(--neova-teal-dark);
+
+  /* Semantic colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: var(--neova-teal);
+
+  /* ========== TEXT COLORS ========== */
+  --text-primary: #e8edef;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-dim: #475569;
+
+  /* ========== BORDER COLORS ========== */
+  --border-subtle: #1e2e2e;
+  --border-default: #2a3a3a;
+  --border-strong: #3a4a4a;
+  --border-accent: var(--neova-teal);
+
+  /* ========== GRADIENTS ========== */
+  --gradient-accent: linear-gradient(135deg, var(--neova-teal), var(--neova-teal-light));
+  --gradient-brand: linear-gradient(135deg, var(--neova-teal), var(--neova-gold));
+  --gradient-subtle: linear-gradient(135deg, var(--neova-teal-50), transparent);
+
+  /* ========== TYPOGRAPHY ========== */
   --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-code: 'JetBrains Mono', 'Fira Code', monospace;
 
-  /* Spacing */
+  /* ========== SPACING ========== */
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  /* Shadows */
+  /* ========== SHADOWS ========== */
   --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
-  --shadow-glow-indigo: 0 0 20px rgba(99, 102, 241, 0.3);
-  --shadow-glow-purple: 0 0 20px rgba(168, 85, 247, 0.3);
-  --shadow-glow-pink: 0 0 20px rgba(236, 72, 153, 0.3);
+  --shadow-glow-teal: 0 0 20px rgba(0, 117, 117, 0.3);
+  --shadow-glow-gold: 0 0 20px rgba(201, 162, 39, 0.3);
+
+  /* Legacy aliases */
+  --bg-dark: var(--bg-base);
+  --shadow-glow-indigo: var(--shadow-glow-teal);
+  --shadow-glow-purple: var(--shadow-glow-teal);
+  --shadow-glow-pink: var(--shadow-glow-gold);
 }
 
 /* ==================== RISE Slide Base ==================== */
 
 .reveal .slides {
-  background: var(--bg-dark);
+  background: var(--bg-base);
 }
 
 .reveal .slides section {
-  background: var(--bg-dark);
+  background: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-body);
   text-align: left;
   padding: 40px 60px;
 }
 
-/* Animated gradient background for title slides */
+/* Title slides — subtle gradient */
 .reveal .slides section.title-slide {
-  background: linear-gradient(-45deg, #0f0f1a, #1a1a2e, #16132d, #0f0f1a);
-  background-size: 400% 400%;
-  animation: gradient-shift 15s ease infinite;
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  background:
+    radial-gradient(ellipse at 30% 70%, var(--neova-teal-50) 0%, transparent 50%),
+    linear-gradient(135deg, var(--bg-base), var(--bg-surface));
 }
 
 /* ==================== Typography ==================== */
@@ -89,15 +144,14 @@
 
 .reveal h2 {
   font-size: 1.8em;
-  border-bottom: 3px solid;
-  border-image: var(--gradient-accent) 1;
+  border-bottom: 3px solid var(--neova-teal);
   padding-bottom: 0.3em;
   display: inline-block;
 }
 
 .reveal h3 {
   font-size: 1.4em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .reveal p, .reveal li {
@@ -111,6 +165,15 @@
   font-size: 0.9em;
 }
 
+/* Brand text highlight */
+.reveal .brand-text {
+  color: var(--neova-teal);
+}
+
+.reveal .brand-text-gold {
+  color: var(--neova-gold);
+}
+
 /* ==================== Code ==================== */
 
 .reveal pre {
@@ -118,7 +181,7 @@
   border-radius: var(--radius-lg);
   padding: 1em;
   box-shadow: var(--shadow-card);
-  border-left: 3px solid var(--accent-indigo);
+  border-left: 3px solid var(--neova-teal);
 }
 
 .reveal code {
@@ -135,19 +198,19 @@
   background: var(--bg-card);
   padding: 0.2em 0.4em;
   border-radius: var(--radius-sm);
-  color: var(--accent-purple);
+  color: var(--neova-teal-light);
 }
 
 /* ==================== Links ==================== */
 
 .reveal a {
-  color: var(--accent-indigo);
+  color: var(--neova-teal);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .reveal a:hover {
-  color: var(--accent-purple);
+  color: var(--neova-teal-light);
   text-decoration: underline;
 }
 
@@ -162,11 +225,11 @@
 }
 
 .reveal ul li::marker {
-  color: var(--accent-indigo);
+  color: var(--neova-teal);
 }
 
 .reveal ol li::marker {
-  color: var(--accent-purple);
+  color: var(--neova-gold);
   font-weight: 600;
 }
 
@@ -174,11 +237,11 @@
 
 .reveal blockquote {
   background: var(--bg-card);
-  border-left: 4px solid var(--accent-purple);
+  border-left: 4px solid var(--neova-teal);
   padding: 1em 1.5em;
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 1em 0;
 }
 

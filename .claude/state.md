@@ -1,28 +1,29 @@
 # State
 
 ## Focus
-Visual polish complete — ready for real-world testing and feedback.
+Neova Sigorta branded presentation kit — light mode, code hidden, outputs/widgets visible.
 
 ## Threads
 | Thread | Status | Notes |
 |--------|--------|-------|
-| UI polish | done | New palette, visual effects, structure fixes |
-| Testing | next | Need live RISE testing to validate effects |
+| Brand theming | done | Neova teal + gold palette, light mode |
+| Code hiding | done | Code inputs hidden, show-code class for exceptions |
+| Testing | next | Need live RISE testing to validate appearance |
 
 ## Last Session
 2025-12-16
-- Fixed title slide structure (removed nested sections breaking background)
-- New 3-color palette: Cyan (#06b6d4) / Fuchsia (#e879f9) / Amber (#fbbf24)
-- Added class aliases for new colors (.glow-cyan, .accent-fuchsia, etc.)
-- Synced CSS and demo notebook to templates
+- Rebranded entire theme from tech-flashy to Neova Sigorta corporate
+- Switched from dark mode to light mode (light gray-teal backgrounds, dark text)
+- Added CSS to hide code blocks by default, keeping only outputs/widgets
+- Added `.show-code` escape hatch for cells that need visible code
 
 ## Next
-1. **Test in RISE slideshow** — verify all effects render correctly
-2. Gather feedback on new palette/effects
-3. Consider adding more effect variants if needed
+1. **Test in RISE slideshow** — verify light mode renders correctly
+2. **Test widget visibility** — confirm ipywidgets display properly without code
+3. **Gather feedback** on new Neova palette
 
 ## Known Issues
-- None currently — awaiting live testing
+- None — awaiting live testing
 
 ## Parking Lot
 | Item | Context |

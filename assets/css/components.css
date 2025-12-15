@@ -1,5 +1,5 @@
 /* rise-kit Components
- * Cards, callouts, badges, stats, grids
+ * Neova Sigorta Brand — Cards, callouts, badges, stats, grids
  * ====================================== */
 
 /* ==================== Grid Layouts ==================== */
@@ -46,7 +46,7 @@
 
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-card), var(--shadow-glow-indigo);
+  box-shadow: var(--shadow-card), var(--shadow-glow-teal);
 }
 
 .card-header {
@@ -57,22 +57,29 @@
 }
 
 .card-body {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.95em;
   line-height: 1.5;
 }
 
-/* Card Variants */
-.card.accent-indigo {
-  border-top: 3px solid var(--accent-indigo);
+/* Card Variants — Neova brand accents */
+.card.accent-primary,
+.card.accent-indigo,
+.card.accent-cyan {
+  border-top: 3px solid var(--neova-teal);
 }
 
-.card.accent-purple {
-  border-top: 3px solid var(--accent-purple);
+.card.accent-secondary,
+.card.accent-gold,
+.card.accent-purple,
+.card.accent-fuchsia {
+  border-top: 3px solid var(--neova-teal-light);
 }
 
-.card.accent-pink {
-  border-top: 3px solid var(--accent-pink);
+.card.accent-tertiary,
+.card.accent-pink,
+.card.accent-amber {
+  border-top: 3px solid var(--neova-gold);
 }
 
 /* ==================== Stat Cards ==================== */
@@ -93,11 +100,16 @@
 .stat-value {
   font-size: 2.5em;
   font-weight: 700;
-  background: var(--gradient-accent);
+  color: var(--neova-teal);
+  line-height: 1.2;
+}
+
+/* Gradient stat values */
+.stat-value.gradient {
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  line-height: 1.2;
 }
 
 .stat-label {
@@ -109,16 +121,15 @@
 }
 
 /* Stat card glow variants */
+.stat-card.glow-teal:hover,
 .stat-card.glow-indigo:hover {
-  box-shadow: var(--shadow-card), var(--shadow-glow-indigo);
+  box-shadow: var(--shadow-card), var(--shadow-glow-teal);
 }
 
-.stat-card.glow-purple:hover {
-  box-shadow: var(--shadow-card), var(--shadow-glow-purple);
-}
-
+.stat-card.glow-gold:hover,
+.stat-card.glow-purple:hover,
 .stat-card.glow-pink:hover {
-  box-shadow: var(--shadow-card), var(--shadow-glow-pink);
+  box-shadow: var(--shadow-card), var(--shadow-glow-gold);
 }
 
 /* ==================== Callouts ==================== */
@@ -128,7 +139,7 @@
   border-radius: var(--radius-md);
   padding: 1rem 1.25rem;
   margin: 1rem 0;
-  border-left: 4px solid var(--accent-indigo);
+  border-left: 4px solid var(--neova-teal);
 }
 
 .callout-header {
@@ -140,17 +151,17 @@
 }
 
 .callout-body {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.95em;
 }
 
 /* Callout Variants */
 .callout.info {
-  border-left-color: var(--accent-indigo);
+  border-left-color: var(--neova-teal);
 }
 
 .callout.info .callout-header {
-  color: var(--accent-indigo);
+  color: var(--neova-teal-light);
 }
 
 .callout.warning {
@@ -188,28 +199,28 @@
   letter-spacing: 0.05em;
   border-radius: 9999px;
   background: var(--bg-elevated);
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .badge.primary {
-  background: var(--accent-indigo);
+  background: var(--neova-teal);
   color: white;
 }
 
 .badge.secondary {
-  background: var(--accent-purple);
+  background: var(--neova-teal-light);
   color: white;
 }
 
 .badge.accent {
-  background: var(--accent-pink);
-  color: white;
+  background: var(--neova-gold);
+  color: #1a1a1a;
 }
 
 .badge.outline {
   background: transparent;
-  border: 1px solid var(--accent-indigo);
-  color: var(--accent-indigo);
+  border: 1px solid var(--neova-teal);
+  color: var(--neova-teal-light);
 }
 
 /* ==================== Buttons ==================== */
@@ -230,24 +241,25 @@
 }
 
 .btn-primary {
-  background: var(--gradient-accent);
+  background: var(--neova-teal);
   color: white;
   box-shadow: var(--shadow-card);
 }
 
 .btn-primary:hover {
+  background: var(--neova-teal-light);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-card), var(--shadow-glow-indigo);
+  box-shadow: var(--shadow-card), var(--shadow-glow-teal);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--text-primary);
-  border: 1px solid var(--accent-indigo);
+  border: 1px solid var(--neova-teal);
 }
 
 .btn-secondary:hover {
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--neova-teal-50);
 }
 
 /* ==================== Progress Bar ==================== */
@@ -261,7 +273,7 @@
 
 .progress-bar {
   height: 100%;
-  background: var(--gradient-accent);
+  background: var(--neova-teal);
   border-radius: 9999px;
   transition: width 0.3s ease;
 }
@@ -284,7 +296,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--gradient-accent);
+  background: var(--neova-teal);
   color: white;
   font-weight: 600;
   display: flex;
@@ -303,7 +315,7 @@
 }
 
 .step-description {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.9em;
 }
 
@@ -311,7 +323,7 @@
 
 .quote {
   background: var(--bg-card);
-  border-left: 4px solid var(--accent-purple);
+  border-left: 4px solid var(--neova-teal);
   padding: 1.5rem 2rem;
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   position: relative;
@@ -336,7 +348,7 @@
   top: -10px;
   left: 20px;
   font-size: 4em;
-  color: var(--accent-purple);
+  color: var(--neova-teal);
   opacity: 0.3;
   font-family: Georgia, serif;
 }
@@ -362,7 +374,7 @@
 
 .output-label {
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .output-meta {

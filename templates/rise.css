@@ -1,5 +1,5 @@
 /* rise-kit Theme
- * Dark Modern — Cyan/Fuchsia/Amber gradient accents
+ * Neova Sigorta Brand — Corporate Teal
  * ================================================== */
 
 /* ==========================================================================
@@ -61,82 +61,93 @@
 }
 
 /* ==========================================================================
-   THEME STYLES
+   THEME STYLES — Neova Sigorta Brand
    ========================================================================== */
 
 /* Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* CSS Variables — Design System Tokens
- * Based on research: UX best practices, modern design systems (Radix, Tailwind, shadcn)
- * Typography: Major Third scale (1.25 ratio)
- * Spacing: 8px base grid
- * Colors: 60-30-10 rule applied
- */
+/* CSS Variables — Neova Brand Tokens */
 :root {
-  /* ========== BACKGROUNDS (Elevation via lightness) ========== */
-  --bg-base: #0f0f1a;          /* Deepest - slide background */
-  --bg-surface: #1a1a2a;       /* Elevated surface */
-  --bg-card: #1e1e2e;          /* Card/panel background */
-  --bg-elevated: #252535;      /* Higher elevation */
-  --bg-overlay: #2d2d40;       /* Highest - modals, dropdowns */
+  /* ========== BRAND COLORS ========== */
+  /* Primary: Neova Teal (from logo) */
+  --neova-teal: #007575;
+  --neova-teal-light: #009999;
+  --neova-teal-dark: #005757;
+  --neova-teal-50: rgba(0, 117, 117, 0.06);
+  --neova-teal-100: rgba(0, 117, 117, 0.12);
 
-  /* ========== ACCENT COLORS (with 400/500/600 variants) ========== */
-  /* Cyan - Primary actions */
-  --cyan-400: #22d3ee;
-  --cyan-500: #06b6d4;
-  --cyan-600: #0891b2;
-  --accent-cyan: var(--cyan-500);
+  /* Secondary: Professional Gold */
+  --neova-gold: #b8941f;
+  --neova-gold-light: #d4ab24;
+  --neova-gold-dark: #9a7a18;
 
-  /* Fuchsia - Secondary accent */
-  --fuchsia-400: #f0abfc;
-  --fuchsia-500: #e879f9;
-  --fuchsia-600: #d946ef;
-  --accent-fuchsia: var(--fuchsia-500);
+  /* Neutral: Slate */
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
 
-  /* Amber - Tertiary accent */
-  --amber-400: #fcd34d;
-  --amber-500: #fbbf24;
-  --amber-600: #f59e0b;
-  --accent-amber: var(--amber-500);
+  /* ========== BACKGROUNDS (Light with subtle teal tint) ========== */
+  --bg-base: #f0f4f4;          /* Slide background - light gray/teal */
+  --bg-surface: #e8eeee;       /* Elevated surface */
+  --bg-card: #ffffff;          /* Card/panel background - white */
+  --bg-elevated: #f8fafa;      /* Higher elevation */
+  --bg-overlay: #ffffff;       /* Modals, dropdowns */
 
-  /* Legacy aliases for compatibility */
-  --indigo-400: var(--cyan-400);
-  --indigo-500: var(--cyan-500);
-  --indigo-600: var(--cyan-600);
-  --accent-indigo: var(--accent-cyan);
-  --purple-400: var(--fuchsia-400);
-  --purple-500: var(--fuchsia-500);
-  --purple-600: var(--fuchsia-600);
-  --accent-purple: var(--accent-fuchsia);
-  --pink-400: var(--amber-400);
-  --pink-500: var(--amber-500);
-  --pink-600: var(--amber-600);
-  --accent-pink: var(--accent-amber);
+  /* ========== ACCENT COLORS (mapped for compatibility) ========== */
+  /* Primary accent - Neova Teal */
+  --accent-primary: var(--neova-teal);
+  --accent-primary-light: var(--neova-teal-light);
+  --accent-primary-dark: var(--neova-teal-dark);
+
+  /* Secondary accent - Gold (used sparingly) */
+  --accent-secondary: var(--neova-gold);
+
+  /* Legacy aliases for component compatibility */
+  --accent-indigo: var(--neova-teal);
+  --accent-cyan: var(--neova-teal);
+  --accent-purple: var(--neova-teal-light);
+  --accent-fuchsia: var(--neova-teal-light);
+  --accent-pink: var(--neova-gold);
+  --accent-amber: var(--neova-gold);
+
+  --indigo-400: var(--neova-teal-light);
+  --indigo-500: var(--neova-teal);
+  --indigo-600: var(--neova-teal-dark);
+  --purple-400: var(--neova-teal-light);
+  --purple-500: var(--neova-teal);
+  --purple-600: var(--neova-teal-dark);
+  --pink-400: var(--neova-gold-light);
+  --pink-500: var(--neova-gold);
+  --pink-600: var(--neova-gold-dark);
+  --cyan-400: var(--neova-teal-light);
+  --cyan-500: var(--neova-teal);
+  --cyan-600: var(--neova-teal-dark);
 
   /* Semantic colors */
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
-  --color-info: var(--accent-indigo);
+  --color-info: var(--neova-teal);
 
-  /* ========== TEXT COLORS ========== */
-  --text-primary: #e2e8f0;     /* 87% white - high emphasis (not pure white) */
-  --text-secondary: #94a3b8;   /* 60% white - medium emphasis */
-  --text-muted: #64748b;       /* 38% white - low emphasis */
-  --text-dim: #475569;         /* Disabled/hint text */
+  /* ========== TEXT COLORS (Dark for light backgrounds) ========== */
+  --text-primary: #1a2e2e;     /* Near black with teal tint */
+  --text-secondary: #475569;   /* Medium emphasis */
+  --text-muted: #64748b;       /* Low emphasis */
+  --text-dim: #94a3b8;         /* Disabled/hint text */
 
   /* ========== BORDER COLORS ========== */
-  --border-subtle: #2d2d40;    /* Low contrast */
-  --border-default: #3a3a50;   /* Standard */
-  --border-strong: #4a4a60;    /* High contrast */
-  --border-accent: var(--accent-indigo);
+  --border-subtle: #e2e8e8;    /* Low contrast */
+  --border-default: #cbd5d5;   /* Standard */
+  --border-strong: #94a3b8;    /* High contrast */
+  --border-accent: var(--neova-teal);
 
-  /* ========== GRADIENTS (use sparingly - primary actions only) ========== */
-  --gradient-accent: linear-gradient(135deg, var(--indigo-500), var(--purple-500), var(--pink-500));
-  --gradient-subtle: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(232, 121, 249, 0.08));
+  /* ========== GRADIENTS (subtle, professional) ========== */
+  --gradient-accent: linear-gradient(135deg, var(--neova-teal), var(--neova-teal-light));
+  --gradient-brand: linear-gradient(135deg, var(--neova-teal), var(--neova-gold));
+  --gradient-subtle: linear-gradient(135deg, var(--neova-teal-50), transparent);
 
-  /* ========== TYPOGRAPHY — Major Third Scale (1.25) ========== */
+  /* ========== TYPOGRAPHY ========== */
   --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-code: 'JetBrains Mono', 'Fira Code', monospace;
@@ -145,15 +156,15 @@
   --text-xs: 0.75rem;      /* 12px */
   --text-sm: 0.875rem;     /* 14px */
   --text-base: 1rem;       /* 16px */
-  --text-lg: 1.25rem;      /* 20px - body text for presentations */
-  --text-xl: 1.563rem;     /* 25px - h3 */
-  --text-2xl: 1.953rem;    /* 31px - h2 */
-  --text-3xl: 2.441rem;    /* 39px - h1 */
-  --text-4xl: 3.052rem;    /* 49px - hero titles */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.563rem;     /* 25px */
+  --text-2xl: 1.953rem;    /* 31px */
+  --text-3xl: 2.441rem;    /* 39px */
+  --text-4xl: 3.052rem;    /* 49px */
 
   /* ========== SPACING — 8px Base Grid ========== */
   --space-1: 0.25rem;      /* 4px */
-  --space-2: 0.5rem;       /* 8px - base unit */
+  --space-2: 0.5rem;       /* 8px */
   --space-3: 0.75rem;      /* 12px */
   --space-4: 1rem;         /* 16px */
   --space-5: 1.25rem;      /* 20px */
@@ -165,30 +176,33 @@
   --space-20: 5rem;        /* 80px */
 
   /* ========== BORDER RADIUS ========== */
-  --radius-xs: 4px;        /* Badges, small elements */
-  --radius-sm: 8px;        /* Buttons, inputs */
-  --radius-md: 12px;       /* Cards, panels */
-  --radius-lg: 16px;       /* Large cards */
-  --radius-xl: 20px;       /* Hero elements */
-  --radius-full: 9999px;   /* Pills, avatars */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
 
-  /* ========== SHADOWS — Layered for dark mode ========== */
-  /* Sharp + soft combo for premium feel */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  /* ========== SHADOWS (Light mode - softer) ========== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
   --shadow-md:
-    0 1px 1px rgba(0, 0, 0, 0.5),
-    0 4px 8px rgba(0, 0, 0, 0.3);
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.08);
   --shadow-lg:
-    0 1px 2px rgba(0, 0, 0, 0.5),
-    0 8px 16px rgba(0, 0, 0, 0.35);
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.1);
   --shadow-xl:
-    0 2px 4px rgba(0, 0, 0, 0.5),
-    0 16px 32px rgba(0, 0, 0, 0.4);
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    0 16px 32px rgba(0, 0, 0, 0.12);
 
-  /* Glow shadows — reduced intensity for subtlety */
-  --shadow-glow-indigo: 0 0 24px rgba(6, 182, 212, 0.2);
-  --shadow-glow-purple: 0 0 24px rgba(232, 121, 249, 0.2);
-  --shadow-glow-pink: 0 0 24px rgba(251, 191, 36, 0.2);
+  /* Glow shadows — brand colors */
+  --shadow-glow-teal: 0 0 20px rgba(0, 117, 117, 0.2);
+  --shadow-glow-gold: 0 0 20px rgba(184, 148, 31, 0.15);
+
+  /* Legacy aliases */
+  --shadow-glow-indigo: var(--shadow-glow-teal);
+  --shadow-glow-purple: var(--shadow-glow-teal);
+  --shadow-glow-pink: var(--shadow-glow-gold);
 
   /* ========== TRANSITIONS ========== */
   --duration-instant: 75ms;
@@ -198,7 +212,7 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Legacy aliases for compatibility */
+  /* Legacy aliases */
   --bg-dark: var(--bg-base);
   --shadow-card: var(--shadow-md);
 }
@@ -206,28 +220,23 @@
 /* ==================== RISE Slide Base ==================== */
 
 .reveal .slides {
-  background: var(--bg-dark);
+  background: var(--bg-base);
 }
 
 .reveal .slides section {
-  background: var(--bg-dark);
+  background: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-body);
   text-align: left;
   padding: 40px 60px;
 }
 
-/* Animated gradient background for title slides */
+/* Title slides — subtle gradient */
 .reveal .slides section.title-slide {
-  background: linear-gradient(-45deg, #0f0f1a, #1a1a2e, #16132d, #0f0f1a);
-  background-size: 400% 400%;
-  animation: gradient-shift 15s ease infinite;
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  background:
+    radial-gradient(ellipse at 30% 70%, var(--neova-teal-50) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 117, 117, 0.04) 0%, transparent 40%),
+    linear-gradient(135deg, var(--bg-base), #ffffff);
 }
 
 /* ==================== Typography ==================== */
@@ -243,33 +252,33 @@
 }
 
 .reveal h1 {
-  font-size: var(--text-4xl);  /* 3.052rem / 49px */
+  font-size: var(--text-4xl);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
 .reveal h2 {
-  font-size: var(--text-2xl);  /* 1.953rem / 31px */
-  border-bottom: 4px solid var(--accent-indigo);  /* Single color, not gradient */
+  font-size: var(--text-2xl);
+  border-bottom: 4px solid var(--neova-teal);
   padding-bottom: var(--space-2);
   display: inline-block;
 }
 
 .reveal h3 {
-  font-size: var(--text-xl);   /* 1.563rem / 25px */
-  color: var(--text-primary);  /* Not muted — it's still a heading */
+  font-size: var(--text-xl);
+  color: var(--text-primary);
   font-weight: 600;
   line-height: 1.3;
 }
 
 .reveal h4 {
-  font-size: var(--text-lg);   /* 1.25rem / 20px */
+  font-size: var(--text-lg);
   color: var(--text-secondary);
 }
 
 .reveal p, .reveal li {
-  font-size: var(--text-lg);   /* 1.25rem / 20px — larger for presentations */
+  font-size: var(--text-lg);
   line-height: 1.5;
   color: var(--text-primary);
 }
@@ -290,6 +299,15 @@
   letter-spacing: 0.02em;
 }
 
+/* Brand text highlight */
+.reveal .brand-text {
+  color: var(--neova-teal);
+}
+
+.reveal .brand-text-gold {
+  color: var(--neova-gold);
+}
+
 /* ==================== Code ==================== */
 
 .reveal pre {
@@ -297,7 +315,7 @@
   border-radius: var(--radius-lg);
   padding: 1em;
   box-shadow: var(--shadow-card);
-  border-left: 3px solid var(--accent-indigo);
+  border-left: 3px solid var(--neova-teal);
 }
 
 .reveal code {
@@ -314,19 +332,19 @@
   background: var(--bg-card);
   padding: 0.2em 0.4em;
   border-radius: var(--radius-sm);
-  color: var(--accent-purple);
+  color: var(--neova-teal-light);
 }
 
 /* ==================== Links ==================== */
 
 .reveal a {
-  color: var(--accent-indigo);
+  color: var(--neova-teal);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .reveal a:hover {
-  color: var(--accent-purple);
+  color: var(--neova-teal-light);
   text-decoration: underline;
 }
 
@@ -341,11 +359,11 @@
 }
 
 .reveal ul li::marker {
-  color: var(--accent-indigo);
+  color: var(--neova-teal);
 }
 
 .reveal ol li::marker {
-  color: var(--accent-purple);
+  color: var(--neova-gold);
   font-weight: 600;
 }
 
@@ -353,12 +371,13 @@
 
 .reveal blockquote {
   background: var(--bg-card);
-  border-left: 4px solid var(--accent-purple);
+  border-left: 4px solid var(--neova-teal);
   padding: 1em 1.5em;
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 1em 0;
+  box-shadow: var(--shadow-sm);
 }
 
 .reveal blockquote cite {
@@ -387,20 +406,17 @@
 .reveal .slides section .fragment.fade-up.visible {
   transform: translateY(0);
 }
-/* rise-kit Components
- * Cards, callouts, badges, stats, grids
- * Unified visual language:
- *   - Consistent radius (--radius-md for all)
- *   - Consistent hover (lift 4px + glow)
- *   - Consistent spacing (8px grid tokens)
- * ====================================== */
+
+/* ==========================================================================
+   COMPONENTS — Cards, callouts, badges, stats, grids
+   ========================================================================== */
 
 /* ==================== Grid Layouts ==================== */
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);  /* 24px */
+  gap: var(--space-6);
 }
 
 .grid-3 {
@@ -412,7 +428,7 @@
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-4);  /* 16px */
+  gap: var(--space-4);
 }
 
 .flex-row {
@@ -441,8 +457,8 @@
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg), var(--shadow-glow-indigo);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-header {
@@ -458,24 +474,28 @@
   line-height: 1.6;
 }
 
-/* Card Variants — top accent bar */
+/* Card Variants — Neova brand accents */
+.card.accent-primary,
 .card.accent-indigo,
 .card.accent-cyan {
-  border-top: 4px solid var(--accent-indigo);
+  border-top: 4px solid var(--neova-teal);
   border-top-left-radius: var(--radius-xs);
   border-top-right-radius: var(--radius-xs);
 }
 
+.card.accent-secondary,
+.card.accent-gold,
 .card.accent-purple,
 .card.accent-fuchsia {
-  border-top: 4px solid var(--accent-purple);
+  border-top: 4px solid var(--neova-teal-light);
   border-top-left-radius: var(--radius-xs);
   border-top-right-radius: var(--radius-xs);
 }
 
+.card.accent-tertiary,
 .card.accent-pink,
 .card.accent-amber {
-  border-top: 4px solid var(--accent-pink);
+  border-top: 4px solid var(--neova-gold);
   border-top-left-radius: var(--radius-xs);
   border-top-right-radius: var(--radius-xs);
 }
@@ -494,20 +514,24 @@
     box-shadow var(--duration-fast) var(--ease-out);
 }
 
-/* Unified hover: lift instead of scale */
 .stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg), var(--shadow-glow-indigo);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
 .stat-value {
   font-size: var(--text-4xl);
   font-weight: 700;
-  background: var(--gradient-accent);
+  color: var(--neova-teal);
+  line-height: 1.1;
+}
+
+/* Gradient stat values for emphasis */
+.stat-value.gradient {
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  line-height: 1.1;
 }
 
 .stat-label {
@@ -520,19 +544,18 @@
 }
 
 /* Stat card glow variants */
+.stat-card.glow-teal:hover,
 .stat-card.glow-indigo:hover,
 .stat-card.glow-cyan:hover {
-  box-shadow: var(--shadow-lg), var(--shadow-glow-indigo);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-teal);
 }
 
+.stat-card.glow-gold:hover,
 .stat-card.glow-purple:hover,
-.stat-card.glow-fuchsia:hover {
-  box-shadow: var(--shadow-lg), var(--shadow-glow-purple);
-}
-
+.stat-card.glow-fuchsia:hover,
 .stat-card.glow-pink:hover,
 .stat-card.glow-amber:hover {
-  box-shadow: var(--shadow-lg), var(--shadow-glow-pink);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-gold);
 }
 
 /* ==================== Callouts ==================== */
@@ -542,9 +565,8 @@
   border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
   padding: var(--space-4) var(--space-5);
   margin: var(--space-4) 0;
-  border-left: 4px solid var(--color-info);
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--color-info);
+  border-left: 4px solid var(--neova-teal);
 }
 
 .callout-header {
@@ -562,13 +584,13 @@
   line-height: 1.6;
 }
 
-/* Callout Variants — use semantic color variables */
+/* Callout Variants */
 .callout.info {
-  border-left-color: var(--color-info);
+  border-left-color: var(--neova-teal);
 }
 
 .callout.info .callout-header {
-  color: var(--indigo-400);  /* Lighter for dark bg */
+  color: var(--neova-teal-light);
 }
 
 .callout.warning {
@@ -592,7 +614,7 @@
 }
 
 .callout.error .callout-header {
-  color: #ef4444;
+  color: var(--color-error);
 }
 
 /* ==================== Badges ==================== */
@@ -610,24 +632,24 @@
 }
 
 .badge.primary {
-  background: var(--accent-indigo);
+  background: var(--neova-teal);
   color: white;
 }
 
 .badge.secondary {
-  background: var(--accent-purple);
+  background: var(--neova-teal-light);
   color: white;
 }
 
 .badge.accent {
-  background: var(--accent-pink);
-  color: white;
+  background: var(--neova-gold);
+  color: #1a1a1a;
 }
 
 .badge.outline {
   background: transparent;
-  border: 1px solid var(--accent-indigo);
-  color: var(--indigo-400);  /* Lighter for dark bg */
+  border: 1px solid var(--neova-teal);
+  color: var(--neova-teal-light);
 }
 
 .badge.success {
@@ -637,7 +659,7 @@
 
 .badge.warning {
   background: var(--color-warning);
-  color: #1a1a2a;
+  color: #1a1a1a;
 }
 
 .badge.error {
@@ -666,14 +688,15 @@
 }
 
 .btn-primary {
-  background: var(--gradient-accent);
+  background: var(--neova-teal);
   color: white;
   box-shadow: var(--shadow-md);
 }
 
 .btn-primary:hover {
+  background: var(--neova-teal-light);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-lg), var(--shadow-glow-indigo);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-teal);
 }
 
 .btn-primary:active {
@@ -688,13 +711,13 @@
 }
 
 .btn-secondary:hover {
-  background: rgba(6, 182, 212, 0.1);
-  border-color: var(--accent-indigo);
+  background: var(--neova-teal-50);
+  border-color: var(--neova-teal);
 }
 
 /* Button states */
 .btn:focus-visible {
-  outline: 2px solid var(--accent-indigo);
+  outline: 2px solid var(--neova-teal);
   outline-offset: 2px;
 }
 
@@ -711,13 +734,13 @@
 .progress {
   background: var(--bg-elevated);
   border-radius: var(--radius-full);
-  height: var(--space-2);  /* 8px */
+  height: var(--space-2);
   overflow: hidden;
 }
 
 .progress-bar {
   height: 100%;
-  background: var(--accent-indigo);  /* Single color, not gradient */
+  background: var(--neova-teal);
   border-radius: var(--radius-full);
   transition: width var(--duration-slow) var(--ease-out);
 }
@@ -740,7 +763,7 @@
   width: var(--space-8);
   height: var(--space-8);
   border-radius: var(--radius-full);
-  background: var(--accent-indigo);  /* Single color, not gradient */
+  background: var(--neova-teal);
   color: white;
   font-weight: 600;
   font-size: var(--text-sm);
@@ -772,12 +795,12 @@
 
 .quote {
   background: var(--bg-card);
-  border-left: 4px solid var(--accent-purple);
+  border-left: 4px solid var(--neova-teal);
   padding: var(--space-6) var(--space-8);
   border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
   position: relative;
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--accent-purple);
+  border-left: 4px solid var(--neova-teal);
 }
 
 .quote-text {
@@ -800,7 +823,7 @@
   top: -8px;
   left: var(--space-5);
   font-size: 3.5rem;
-  color: var(--accent-purple);
+  color: var(--neova-teal);
   opacity: 0.25;
   font-family: Georgia, serif;
   line-height: 1;
@@ -884,11 +907,11 @@
 
 /* ==================== Spacers ==================== */
 
-.spacer-xs { height: var(--space-2); }   /* 8px */
-.spacer-sm { height: var(--space-4); }   /* 16px */
-.spacer-md { height: var(--space-8); }   /* 32px */
-.spacer-lg { height: var(--space-12); }  /* 48px */
-.spacer-xl { height: var(--space-16); }  /* 64px */
+.spacer-xs { height: var(--space-2); }
+.spacer-sm { height: var(--space-4); }
+.spacer-md { height: var(--space-8); }
+.spacer-lg { height: var(--space-12); }
+.spacer-xl { height: var(--space-16); }
 
 /* ==================== Responsive Grids ==================== */
 
@@ -913,8 +936,7 @@
 }
 
 /* ==========================================================================
-   JUPYTER CELL THEMING — Unified dark background
-   Make code cells blend seamlessly into slides
+   JUPYTER CELL THEMING — Hide code, show outputs only
    ========================================================================== */
 
 /* Cell container — transparent */
@@ -927,74 +949,54 @@
   padding: 0 !important;
 }
 
-/* Input area (code input section) */
+/* ==================== HIDE CODE INPUTS ==================== */
+/* Code blocks are hidden — only outputs/widgets visible */
+
 .reveal .input,
-.reveal .input_area {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
+.reveal .input_area,
+.reveal .CodeMirror,
+.reveal .CodeMirror-gutters {
+  display: none !important;
 }
 
-/* CodeMirror editor — the actual code box */
-.reveal .CodeMirror {
-  background: var(--bg-card) !important;
+/* Optional: Add .show-code class to cells where you WANT code visible */
+.reveal .cell.show-code .input,
+.reveal .cell.show-code .input_area,
+.reveal .cell.show-code .CodeMirror,
+.reveal .cell.show-code .CodeMirror-gutters {
+  display: block !important;
+}
+
+/* Styling for cells that explicitly show code */
+.reveal .cell.show-code .CodeMirror {
+  background: #fafcfc !important;
   border-radius: var(--radius-lg) !important;
   padding: 0.5em !important;
-  border-left: 3px solid var(--accent-indigo) !important;
+  border-left: 3px solid var(--neova-teal) !important;
   font-family: var(--font-code) !important;
   font-size: 0.9em !important;
   color: var(--text-primary) !important;
   height: auto !important;
+  box-shadow: var(--shadow-sm) !important;
 }
 
-/* CodeMirror gutters (line numbers) */
-.reveal .CodeMirror-gutters {
-  background: var(--bg-card) !important;
+.reveal .cell.show-code .CodeMirror-gutters {
+  background: #fafcfc !important;
   border: none !important;
   color: var(--text-dim) !important;
 }
 
-.reveal .CodeMirror-linenumber {
-  color: var(--text-dim) !important;
-}
+/* Syntax highlighting for show-code cells (light mode) */
+.reveal .cell.show-code .cm-keyword { color: #007575 !important; font-weight: 600; }
+.reveal .cell.show-code .cm-string { color: #059669 !important; }
+.reveal .cell.show-code .cm-number { color: #b8941f !important; }
+.reveal .cell.show-code .cm-comment { color: #94a3b8 !important; font-style: italic; }
+.reveal .cell.show-code .cm-def { color: #005757 !important; }
+.reveal .cell.show-code .cm-variable { color: #1a2e2e !important; }
+.reveal .cell.show-code .cm-builtin { color: #9a7a18 !important; }
+.reveal .cell.show-code .cm-property { color: #0369a1 !important; }
 
-/* CodeMirror cursor */
-.reveal .CodeMirror-cursor {
-  border-left-color: var(--text-primary) !important;
-}
-
-/* CodeMirror selection */
-.reveal .CodeMirror-selected,
-.reveal .CodeMirror-focused .CodeMirror-selected {
-  background: rgba(6, 182, 212, 0.3) !important;
-}
-
-/* CodeMirror lines */
-.reveal .CodeMirror-lines {
-  padding: 0.5em 0 !important;
-}
-
-.reveal .CodeMirror pre.CodeMirror-line {
-  color: var(--text-primary) !important;
-}
-
-/* Syntax highlighting — theme-aligned colors
- * Using accent palette + semantic colors for consistency */
-.reveal .cm-keyword { color: var(--purple-400) !important; }       /* Purple for keywords */
-.reveal .cm-string { color: #34d399 !important; }                   /* Emerald for strings */
-.reveal .cm-number { color: var(--pink-400) !important; }           /* Pink for numbers */
-.reveal .cm-comment { color: var(--text-dim) !important; font-style: italic; }
-.reveal .cm-def { color: var(--indigo-400) !important; }            /* Indigo for definitions */
-.reveal .cm-variable { color: var(--text-primary) !important; }
-.reveal .cm-variable-2 { color: #f472b6 !important; }               /* Light pink */
-.reveal .cm-property { color: #60a5fa !important; }                 /* Blue-400 for properties */
-.reveal .cm-operator { color: var(--text-secondary) !important; }   /* Muted operators */
-.reveal .cm-builtin { color: #fbbf24 !important; }                  /* Amber for builtins */
-.reveal .cm-meta { color: var(--indigo-400) !important; }
-.reveal .cm-atom { color: var(--pink-400) !important; }             /* Pink for atoms/bools */
-.reveal .cm-attribute { color: var(--purple-400) !important; }
-
-/* Output area — transparent background */
+/* Output area — transparent */
 .reveal .output_wrapper,
 .reveal .output {
   background: transparent !important;
@@ -1034,7 +1036,7 @@
   color: #e06c75 !important;
 }
 
-/* Tracebacks/errors — dark styled */
+/* Tracebacks/errors */
 .reveal .output_error pre {
   background: rgba(239, 68, 68, 0.1) !important;
   color: #ef4444 !important;
@@ -1042,7 +1044,7 @@
   padding: 1em !important;
 }
 
-/* Output execute result (return values) */
+/* Output execute result */
 .reveal .output_execute_result {
   background: transparent !important;
 }
@@ -1059,14 +1061,14 @@
   background: var(--bg-elevated) !important;
   color: var(--text-primary) !important;
   padding: 0.5em 1em !important;
-  border: 1px solid var(--bg-dark) !important;
+  border: 1px solid var(--bg-base) !important;
 }
 
 .reveal .dataframe td {
   background: var(--bg-card) !important;
   color: var(--text-muted) !important;
   padding: 0.5em 1em !important;
-  border: 1px solid var(--bg-dark) !important;
+  border: 1px solid var(--bg-base) !important;
 }
 
 /* Matplotlib/image outputs */
@@ -1082,19 +1084,10 @@
   background: transparent !important;
 }
 
-/* Prompt labels (In[1]: Out[1]:) — hide or style */
+/* Prompt labels — hide */
 .reveal .prompt {
   display: none !important;
 }
-
-/* Alternative: show prompts with dark styling */
-/*
-.reveal .prompt {
-  color: var(--text-dim) !important;
-  font-family: var(--font-code) !important;
-  min-width: 0 !important;
-}
-*/
 
 /* Run button and cell toolbar — hide in slideshow */
 .reveal .run_this_cell,
@@ -1102,7 +1095,7 @@
   display: none !important;
 }
 
-/* Selected cell highlight — subtle or none */
+/* Selected cell highlight — none */
 .reveal .cell.selected,
 .reveal .cell.selected .inner_cell {
   background: transparent !important;
@@ -1110,40 +1103,23 @@
 }
 
 /* ==========================================================================
-   VISUAL EFFECTS — Eye-catching enhancements
+   VISUAL EFFECTS — Professional, subtle
    ========================================================================== */
 
 /* ==================== KEYFRAME ANIMATIONS ==================== */
 
-@keyframes gradient-flow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes pulse-glow {
+@keyframes subtle-glow {
   0%, 100% {
-    box-shadow:
-      0 0 20px rgba(6, 182, 212, 0.4),
-      0 0 40px rgba(232, 121, 249, 0.2),
-      0 0 60px rgba(251, 191, 36, 0.1);
+    box-shadow: var(--shadow-md), 0 0 15px rgba(0, 117, 117, 0.15);
   }
   50% {
-    box-shadow:
-      0 0 30px rgba(6, 182, 212, 0.6),
-      0 0 60px rgba(232, 121, 249, 0.4),
-      0 0 90px rgba(251, 191, 36, 0.2);
+    box-shadow: var(--shadow-lg), 0 0 25px rgba(0, 117, 117, 0.25);
   }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes shine-sweep {
@@ -1151,45 +1127,14 @@
   100% { left: 200%; }
 }
 
-@keyframes gradient-text-flow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-
-@keyframes glow-breathe {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.8; }
-}
-
 /* ==================== PREMIUM CARDS ==================== */
 
 .card.premium {
-  background: linear-gradient(135deg, rgba(30, 30, 46, 0.9), rgba(37, 37, 53, 0.8));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #ffffff, #f8fafa);
+  border: 1px solid var(--border-subtle);
   position: relative;
   overflow: hidden;
-}
-
-.card.premium::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 2px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--indigo-500), var(--purple-500), var(--pink-500), var(--indigo-500));
-  background-size: 300% 300%;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity var(--duration-normal) var(--ease-out);
-}
-
-.card.premium:hover::before {
-  opacity: 1;
-  animation: gradient-flow 3s ease infinite;
+  box-shadow: var(--shadow-md);
 }
 
 .card.premium::after {
@@ -1199,7 +1144,7 @@
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 117, 117, 0.08), transparent);
   transform: skewX(-20deg);
 }
 
@@ -1217,29 +1162,20 @@
   inset: -2px;
   border-radius: calc(var(--radius-md) + 2px);
   background: var(--gradient-accent);
-  filter: blur(20px);
+  filter: blur(12px);
   opacity: 0;
   z-index: -1;
   transition: opacity var(--duration-normal) var(--ease-out);
 }
 
 .card.glow:hover::before {
-  opacity: 0.4;
+  opacity: 0.15;
 }
 
 /* ==================== ANIMATED STAT CARDS ==================== */
 
-.stat-card.animated .stat-value {
-  background: linear-gradient(90deg, var(--indigo-400), var(--purple-400), var(--pink-400), var(--purple-400), var(--indigo-400));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradient-text-flow 3s linear infinite;
-}
-
 .stat-card.pulse {
-  animation: pulse-glow 3s ease-in-out infinite;
+  animation: subtle-glow 3s ease-in-out infinite;
 }
 
 .stat-card.floating {
@@ -1249,65 +1185,7 @@
 .stat-card.floating:nth-child(2) { animation-delay: -1s; }
 .stat-card.floating:nth-child(3) { animation-delay: -2s; }
 
-/* ==================== ENHANCED CALLOUTS ==================== */
-
-.callout.gradient {
-  border-left: none;
-  position: relative;
-  padding-left: calc(var(--space-5) + 4px);
-}
-
-.callout.gradient::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(180deg, var(--indigo-500), var(--purple-500), var(--pink-500));
-  border-radius: 4px 0 0 4px;
-}
-
-.callout.glow-icon .callout-header::before {
-  content: '';
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent-indigo);
-  box-shadow: 0 0 20px var(--accent-indigo);
-  margin-right: var(--space-2);
-  animation: glow-breathe 2s ease-in-out infinite;
-}
-
 /* ==================== ENHANCED BUTTONS ==================== */
-
-.btn-primary.animated {
-  background: linear-gradient(135deg, var(--indigo-500), var(--purple-500), var(--pink-500), var(--purple-500), var(--indigo-500));
-  background-size: 300% 300%;
-  animation: gradient-flow 4s ease infinite;
-}
-
-.btn-primary.glow-pulse {
-  position: relative;
-}
-
-.btn-primary.glow-pulse::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-sm);
-  background: inherit;
-  filter: blur(15px);
-  opacity: 0;
-  z-index: -1;
-  transition: opacity var(--duration-normal) var(--ease-out);
-}
-
-.btn-primary.glow-pulse:hover::before {
-  opacity: 0.6;
-  animation: pulse-glow 2s ease-in-out infinite;
-}
 
 .btn.shine {
   position: relative;
@@ -1321,7 +1199,7 @@
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
   transform: skewX(-20deg);
 }
 
@@ -1329,54 +1207,20 @@
   animation: shine-sweep 0.6s ease;
 }
 
-.btn.neon {
-  background: transparent;
-  border: 2px solid var(--accent-indigo);
-  color: var(--accent-indigo);
-  box-shadow: 0 0 10px var(--accent-indigo), inset 0 0 10px rgba(6, 182, 212, 0.1);
-}
-
-.btn.neon:hover {
-  background: rgba(6, 182, 212, 0.1);
-  box-shadow: 0 0 20px var(--accent-indigo), 0 0 40px rgba(6, 182, 212, 0.3);
-}
-
 /* ==================== TITLE SLIDE EFFECTS ==================== */
 
 .reveal .slides section.title-slide.impact {
   background:
-    radial-gradient(ellipse at 20% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(232, 121, 249, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(251, 191, 36, 0.1) 0%, transparent 60%),
-    linear-gradient(-45deg, #0f0f1a, #1a1a2e, #16132d, #0f0f1a);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 400% 400%;
-  animation: gradient-shift 15s ease infinite;
-}
-
-.title-slide.particles::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, rgba(6, 182, 212, 0.8) 50%, transparent 50%),
-    radial-gradient(2px 2px at 40% 70%, rgba(232, 121, 249, 0.6) 50%, transparent 50%),
-    radial-gradient(2px 2px at 50% 10%, rgba(251, 191, 36, 0.7) 50%, transparent 50%),
-    radial-gradient(2px 2px at 80% 80%, rgba(232, 121, 249, 0.8) 50%, transparent 50%);
-  animation: float 8s ease-in-out infinite;
-  pointer-events: none;
-  opacity: 0.6;
+    radial-gradient(ellipse at 20% 80%, rgba(0, 117, 117, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(184, 148, 31, 0.06) 0%, transparent 50%),
+    linear-gradient(135deg, var(--bg-base), #ffffff);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--text-primary), var(--indigo-400), var(--purple-400), var(--pink-400), var(--text-primary));
-  background-size: 200% auto;
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradient-text-flow 4s linear infinite;
 }
 
 .glow-underline {
@@ -1391,75 +1235,19 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--gradient-accent);
+  background: var(--neova-teal);
   border-radius: 2px;
-  box-shadow: 0 0 20px var(--accent-indigo);
-}
-
-/* ==================== ENHANCED QUOTES ==================== */
-
-.quote.premium {
-  position: relative;
-  padding-left: calc(var(--space-12) + var(--space-4));
-  background: linear-gradient(135deg, rgba(232, 121, 249, 0.05), transparent 50%);
-}
-
-.quote.premium::before {
-  content: '"';
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-4);
-  font-size: 5rem;
-  font-family: Georgia, serif;
-  line-height: 1;
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  opacity: 0.8;
-}
-
-.quote.glow {
-  border-image: linear-gradient(180deg, var(--indigo-500), var(--purple-500), var(--pink-500)) 1;
-  box-shadow: -4px 0 20px rgba(232, 121, 249, 0.3), inset 0 0 30px rgba(232, 121, 249, 0.05);
-}
-
-/* ==================== ENHANCED PROGRESS ==================== */
-
-.progress.animated .progress-bar {
-  background: linear-gradient(90deg, var(--indigo-500), var(--purple-500), var(--pink-500), var(--indigo-500));
-  background-size: 200% 100%;
-  animation: gradient-flow 2s linear infinite;
-}
-
-.progress.glow .progress-bar {
-  box-shadow: 0 0 10px var(--accent-indigo), 0 0 20px rgba(6, 182, 212, 0.4);
-}
-
-.progress.shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.progress.shimmer::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  animation: shimmer 2s ease infinite;
+  box-shadow: 0 0 16px var(--neova-teal);
 }
 
 /* ==================== UTILITY EFFECTS ==================== */
 
 .effect-glow {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(232, 121, 249, 0.2);
+  box-shadow: var(--shadow-glow-teal);
 }
 
 .effect-glow-pulse {
-  animation: pulse-glow 3s ease-in-out infinite;
+  animation: subtle-glow 3s ease-in-out infinite;
 }
 
 .effect-float {
@@ -1467,14 +1255,15 @@
 }
 
 .effect-glass {
-  background: rgba(30, 30, 46, 0.7);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 .effect-gradient-text {
-  background: var(--gradient-accent);
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1492,15 +1281,10 @@
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 117, 117, 0.1), transparent);
   transform: skewX(-20deg);
 }
 
 .effect-shine:hover::after {
   animation: shine-sweep 0.8s ease;
-}
-
-.effect-neon-text {
-  color: var(--accent-indigo);
-  text-shadow: 0 0 10px var(--accent-indigo), 0 0 20px var(--accent-indigo), 0 0 40px var(--accent-indigo);
 }
