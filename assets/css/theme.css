@@ -1,0 +1,210 @@
+/* rise-kit Theme
+ * Dark Modern — Indigo/Purple/Pink gradient accents
+ * ================================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* CSS Variables */
+:root {
+  /* Background */
+  --bg-dark: #0f0f1a;
+  --bg-card: #1e1e2e;
+  --bg-elevated: #2a2a3e;
+
+  /* Accent Colors */
+  --accent-indigo: #6366f1;
+  --accent-purple: #a855f7;
+  --accent-pink: #ec4899;
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Gradients */
+  --gradient-accent: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple), var(--accent-pink));
+  --gradient-subtle: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+
+  /* Typography */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --shadow-glow-indigo: 0 0 20px rgba(99, 102, 241, 0.3);
+  --shadow-glow-purple: 0 0 20px rgba(168, 85, 247, 0.3);
+  --shadow-glow-pink: 0 0 20px rgba(236, 72, 153, 0.3);
+}
+
+/* ==================== RISE Slide Base ==================== */
+
+.reveal .slides {
+  background: var(--bg-dark);
+}
+
+.reveal .slides section {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  text-align: left;
+  padding: 40px 60px;
+}
+
+/* Animated gradient background for title slides */
+.reveal .slides section.title-slide {
+  background: linear-gradient(-45deg, #0f0f1a, #1a1a2e, #16132d, #0f0f1a);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==================== Typography ==================== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5em;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.reveal h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+}
+
+.reveal h2 {
+  font-size: 1.8em;
+  border-bottom: 3px solid;
+  border-image: var(--gradient-accent) 1;
+  padding-bottom: 0.3em;
+  display: inline-block;
+}
+
+.reveal h3 {
+  font-size: 1.4em;
+  color: var(--text-muted);
+}
+
+.reveal p, .reveal li {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.reveal .muted {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+/* ==================== Code ==================== */
+
+.reveal pre {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1em;
+  box-shadow: var(--shadow-card);
+  border-left: 3px solid var(--accent-indigo);
+}
+
+.reveal code {
+  font-family: var(--font-code);
+  font-size: 0.85em;
+}
+
+.reveal pre code {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.reveal p code, .reveal li code {
+  background: var(--bg-card);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-sm);
+  color: var(--accent-purple);
+}
+
+/* ==================== Links ==================== */
+
+.reveal a {
+  color: var(--accent-indigo);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.reveal a:hover {
+  color: var(--accent-purple);
+  text-decoration: underline;
+}
+
+/* ==================== Lists ==================== */
+
+.reveal ul, .reveal ol {
+  margin-left: 1em;
+}
+
+.reveal li {
+  margin-bottom: 0.5em;
+}
+
+.reveal ul li::marker {
+  color: var(--accent-indigo);
+}
+
+.reveal ol li::marker {
+  color: var(--accent-purple);
+  font-weight: 600;
+}
+
+/* ==================== Blockquotes ==================== */
+
+.reveal blockquote {
+  background: var(--bg-card);
+  border-left: 4px solid var(--accent-purple);
+  padding: 1em 1.5em;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 1em 0;
+}
+
+.reveal blockquote cite {
+  display: block;
+  margin-top: 0.5em;
+  color: var(--text-dim);
+  font-size: 0.85em;
+  font-style: normal;
+}
+
+/* ==================== Transitions ==================== */
+
+.reveal .slides section .fragment {
+  transition: all 0.3s ease;
+}
+
+.reveal .slides section .fragment.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal .slides section .fragment.fade-up {
+  transform: translateY(20px);
+}
+
+.reveal .slides section .fragment.fade-up.visible {
+  transform: translateY(0);
+}

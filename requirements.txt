@@ -1,0 +1,9 @@
+# rise-kit dependencies
+# IMPORTANT: RISE requires classic Jupyter Notebook (NOT 7+)
+
+# Core presentation stack
+notebook>=6.0,<7.0   # Classic notebook - RISE incompatible with 7+
+rise==5.7.1          # Latest stable RISE
+
+# Interactive components
+ipywidgets>=7.6,<8.0 # Widgets for classic notebook

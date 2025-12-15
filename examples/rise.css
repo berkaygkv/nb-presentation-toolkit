@@ -1,0 +1,694 @@
+/* rise-kit Theme
+ * Dark Modern — Indigo/Purple/Pink gradient accents
+ * ================================================== */
+
+/* ==========================================================================
+   FULLSCREEN SLIDES — PowerPoint-style full bleed
+   ========================================================================== */
+
+/* Remove reveal.js margins and make slides fill viewport */
+.reveal {
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+.reveal .slides {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Individual slides fill entire viewport */
+.reveal .slides > section {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  padding: 60px 80px !important;
+  box-sizing: border-box !important;
+  top: 0 !important;
+}
+
+/* Nested slides (subslides) */
+.reveal .slides > section > section {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  padding: 60px 80px !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove notebook container padding in slideshow */
+#notebook-container {
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Scrolling slides fix */
+.rise-scroll {
+  margin-top: 0 !important;
+  height: 100vh !important;
+}
+
+/* Hide Jupyter UI elements in slideshow */
+.rise-enabled #header,
+.rise-enabled #menubar,
+.rise-enabled .navbar {
+  display: none !important;
+}
+
+/* ==========================================================================
+   THEME STYLES
+   ========================================================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* CSS Variables */
+:root {
+  /* Background */
+  --bg-dark: #0f0f1a;
+  --bg-card: #1e1e2e;
+  --bg-elevated: #2a2a3e;
+
+  /* Accent Colors */
+  --accent-indigo: #6366f1;
+  --accent-purple: #a855f7;
+  --accent-pink: #ec4899;
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Gradients */
+  --gradient-accent: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple), var(--accent-pink));
+  --gradient-subtle: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+
+  /* Typography */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --shadow-glow-indigo: 0 0 20px rgba(99, 102, 241, 0.3);
+  --shadow-glow-purple: 0 0 20px rgba(168, 85, 247, 0.3);
+  --shadow-glow-pink: 0 0 20px rgba(236, 72, 153, 0.3);
+}
+
+/* ==================== RISE Slide Base ==================== */
+
+.reveal .slides {
+  background: var(--bg-dark);
+}
+
+.reveal .slides section {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  text-align: left;
+  padding: 40px 60px;
+}
+
+/* Animated gradient background for title slides */
+.reveal .slides section.title-slide {
+  background: linear-gradient(-45deg, #0f0f1a, #1a1a2e, #16132d, #0f0f1a);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==================== Typography ==================== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5em;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.reveal h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+}
+
+.reveal h2 {
+  font-size: 1.8em;
+  border-bottom: 3px solid;
+  border-image: var(--gradient-accent) 1;
+  padding-bottom: 0.3em;
+  display: inline-block;
+}
+
+.reveal h3 {
+  font-size: 1.4em;
+  color: var(--text-muted);
+}
+
+.reveal p, .reveal li {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.reveal .muted {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+/* ==================== Code ==================== */
+
+.reveal pre {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1em;
+  box-shadow: var(--shadow-card);
+  border-left: 3px solid var(--accent-indigo);
+}
+
+.reveal code {
+  font-family: var(--font-code);
+  font-size: 0.85em;
+}
+
+.reveal pre code {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.reveal p code, .reveal li code {
+  background: var(--bg-card);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-sm);
+  color: var(--accent-purple);
+}
+
+/* ==================== Links ==================== */
+
+.reveal a {
+  color: var(--accent-indigo);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.reveal a:hover {
+  color: var(--accent-purple);
+  text-decoration: underline;
+}
+
+/* ==================== Lists ==================== */
+
+.reveal ul, .reveal ol {
+  margin-left: 1em;
+}
+
+.reveal li {
+  margin-bottom: 0.5em;
+}
+
+.reveal ul li::marker {
+  color: var(--accent-indigo);
+}
+
+.reveal ol li::marker {
+  color: var(--accent-purple);
+  font-weight: 600;
+}
+
+/* ==================== Blockquotes ==================== */
+
+.reveal blockquote {
+  background: var(--bg-card);
+  border-left: 4px solid var(--accent-purple);
+  padding: 1em 1.5em;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 1em 0;
+}
+
+.reveal blockquote cite {
+  display: block;
+  margin-top: 0.5em;
+  color: var(--text-dim);
+  font-size: 0.85em;
+  font-style: normal;
+}
+
+/* ==================== Transitions ==================== */
+
+.reveal .slides section .fragment {
+  transition: all 0.3s ease;
+}
+
+.reveal .slides section .fragment.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal .slides section .fragment.fade-up {
+  transform: translateY(20px);
+}
+
+.reveal .slides section .fragment.fade-up.visible {
+  transform: translateY(0);
+}
+/* rise-kit Components
+ * Cards, callouts, badges, stats, grids
+ * ====================================== */
+
+/* ==================== Grid Layouts ==================== */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.flex-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ==================== Cards ==================== */
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card), var(--shadow-glow-indigo);
+}
+
+.card-header {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.card-body {
+  color: var(--text-muted);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+/* Card Variants */
+.card.accent-indigo {
+  border-top: 3px solid var(--accent-indigo);
+}
+
+.card.accent-purple {
+  border-top: 3px solid var(--accent-purple);
+}
+
+.card.accent-pink {
+  border-top: 3px solid var(--accent-pink);
+}
+
+/* ==================== Stat Cards ==================== */
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: scale(1.02);
+}
+
+.stat-value {
+  font-size: 2.5em;
+  font-weight: 700;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.9em;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Stat card glow variants */
+.stat-card.glow-indigo:hover {
+  box-shadow: var(--shadow-card), var(--shadow-glow-indigo);
+}
+
+.stat-card.glow-purple:hover {
+  box-shadow: var(--shadow-card), var(--shadow-glow-purple);
+}
+
+.stat-card.glow-pink:hover {
+  box-shadow: var(--shadow-card), var(--shadow-glow-pink);
+}
+
+/* ==================== Callouts ==================== */
+
+.callout {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-left: 4px solid var(--accent-indigo);
+}
+
+.callout-header {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.callout-body {
+  color: var(--text-muted);
+  font-size: 0.95em;
+}
+
+/* Callout Variants */
+.callout.info {
+  border-left-color: var(--accent-indigo);
+}
+
+.callout.info .callout-header {
+  color: var(--accent-indigo);
+}
+
+.callout.warning {
+  border-left-color: #f59e0b;
+}
+
+.callout.warning .callout-header {
+  color: #f59e0b;
+}
+
+.callout.success {
+  border-left-color: #10b981;
+}
+
+.callout.success .callout-header {
+  color: #10b981;
+}
+
+.callout.error {
+  border-left-color: #ef4444;
+}
+
+.callout.error .callout-header {
+  color: #ef4444;
+}
+
+/* ==================== Badges ==================== */
+
+.badge {
+  display: inline-block;
+  padding: 0.25em 0.75em;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 9999px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.badge.primary {
+  background: var(--accent-indigo);
+  color: white;
+}
+
+.badge.secondary {
+  background: var(--accent-purple);
+  color: white;
+}
+
+.badge.accent {
+  background: var(--accent-pink);
+  color: white;
+}
+
+.badge.outline {
+  background: transparent;
+  border: 1px solid var(--accent-indigo);
+  color: var(--accent-indigo);
+}
+
+/* ==================== Buttons ==================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.btn-primary {
+  background: var(--gradient-accent);
+  color: white;
+  box-shadow: var(--shadow-card);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card), var(--shadow-glow-indigo);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--accent-indigo);
+}
+
+.btn-secondary:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+/* ==================== Progress Bar ==================== */
+
+.progress {
+  background: var(--bg-elevated);
+  border-radius: 9999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--gradient-accent);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* ==================== Steps ==================== */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.step-number {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  color: white;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.step-description {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+/* ==================== Quote ==================== */
+
+.quote {
+  background: var(--bg-card);
+  border-left: 4px solid var(--accent-purple);
+  padding: 1.5rem 2rem;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  position: relative;
+}
+
+.quote-text {
+  font-size: 1.2em;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.quote-author {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.quote::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 4em;
+  color: var(--accent-purple);
+  opacity: 0.3;
+  font-family: Georgia, serif;
+}
+
+/* ==================== Code Output ==================== */
+
+.output-box {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--bg-elevated);
+  margin-top: 1rem;
+}
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--bg-elevated);
+}
+
+.output-label {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.output-meta {
+  font-size: 0.8em;
+  color: var(--text-dim);
+  display: flex;
+  gap: 1rem;
+}
+
+.output-content {
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* ==================== Two Column Layout ==================== */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.two-col-60-40 {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.two-col-40-60 {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ==================== Centered Content ==================== */
+
+.centered {
+  text-align: center;
+}
+
+.centered-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* ==================== Spacers ==================== */
+
+.spacer-sm { height: 1rem; }
+.spacer-md { height: 2rem; }
+.spacer-lg { height: 3rem; }
