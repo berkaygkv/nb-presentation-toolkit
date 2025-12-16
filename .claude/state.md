@@ -1,37 +1,39 @@
 # State
 
 ## Focus
-Recalibrated vision — building a personal ML/AI workshop toolkit with dark/light modes and styled widgets.
+Stabilize Phase 1 — fix visual bugs, verify all slide types work consistently.
 
 ## Threads
 | Thread | Status | Notes |
 |--------|--------|-------|
-| Vision recalibration | done | NORTH_STAR + BLUEPRINT updated |
-| Fluid backgrounds | active | CSS fixed, needs browser verification |
-| Dark mode | pending | Next major feature |
-| Widget styling | pending | After dark mode |
-| Dead code cleanup | pending | After stabilization |
+| Vision recalibration | done | NORTH_STAR + BLUEPRINT created |
+| Fluid backgrounds | done | CSS fixed, verified edge-to-edge |
+| Gradient text | done | Fixed clipping with inline-block |
+| Step components | done | Added missing CSS for steps |
+| Card proportions | done | Equal heights via flex/stretch |
+| Dark mode | pending | Phase 2 — next major feature |
+| Widget styling | pending | Phase 3 — after dark mode |
 
 ## Last Session
 2025-12-16
-- Conducted vision analysis — identified gaps between original design and current state
-- Created NORTH_STAR.md — defined "done when" criteria, constraints, scope
-- Updated BLUEPRINT.md — documented CSS architecture, dead code inventory, roadmap
-- Clarified: personal toolkit, CSS + ipywidgets, two theme modes, customizable
+- Recalibrated vision: created NORTH_STAR.md with done criteria, updated BLUEPRINT.md
+- Fixed 3 visual bugs from user screenshots:
+  - Gradient text clipping ("Large Language Models" cut off)
+  - Step numbers showing as symbols (missing .steps CSS)
+  - Card grid disproportionate heights (Fine-tune overflow)
+- Synced CSS to examples/rise.css and templates/rise.css
 
 ## Next
-1. **Test current slides in browser** — verify fluid backgrounds work
-2. **Fix any visual bugs found** — complete Phase 1 stabilization
-3. **Implement dark mode** — Phase 2
+1. **User verifies fixes** — test slides in browser after CSS reload
+2. **Complete Phase 1** — any remaining visual bugs
+3. **Start Phase 2** — implement dark mode toggle
 
 ## Known Issues
-- Markdown inside HTML divs may not render correctly
-- Glass effects may need tuning
-- Dead CSS files still present (documented, cleanup pending)
+- None currently reported (pending user verification)
 
 ## Parking Lot
 | Item | Context |
 |------|---------|
-| jupyterlab-rise migration | Future path for modern Jupyter |
-| Progress indicator widget | Nice-to-have, low priority |
-| Animated gradient backgrounds | May add later for title slides |
+| Dead code cleanup | 6 unused CSS files, remove after stabilization |
+| Widget styling | Phase 3 work |
+| jupyterlab-rise | Future migration path |
