@@ -8,35 +8,120 @@ Technical construction plan. How we build it.
 
 ```
 rise-kit/
-├── templates/              # Starter notebooks (copy to begin)
-│   └── basic.ipynb         # Minimal working template
 ├── assets/
-│   ├── css/
-│   │   ├── theme.css       # Core theme (colors, typography)
-│   │   └── components.css  # Cards, callouts, badges, etc.
-│   └── js/                 # Future: custom interactions
-├── components/             # Python helpers
-│   └── widgets.py          # ipywidgets wrappers
-├── examples/               # Complete demo presentations
-└── docs/
-    └── design-vision.md    # Visual spec (reference)
+│   └── css/
+│       └── rise-only.css      # Single source of truth for presentation styles
+├── templates/
+│   ├── basic.ipynb            # Minimal starter (copy to begin)
+│   └── rise.css               # Template-local CSS (for isolation)
+├── examples/
+│   └── llm-intro.ipynb        # Full demo with all components
+├── components/
+│   └── widgets.py             # Python helpers for styled ipywidgets
+├── docs/
+│   ├── design-vision.md       # Original visual spec (reference)
+│   └── NEOVA_DESIGN_SYSTEM.md # Comprehensive design system docs
+└── NORTH_STAR.md              # What "done" looks like
 ```
 
-**Flow**: User copies a template → edits content → runs notebook → enters RISE slideshow.
-
-CSS loaded via notebook metadata or RISE custom.css config.
+**Flow**: Copy template → edit content → run notebook → enter RISE (Alt+R)
 
 ---
 
-## Components
+## CSS Architecture
 
-| Component | Purpose | Status |
-|-----------|---------|--------|
-| theme.css | Core colors, typography, slide backgrounds | done |
-| components.css | Cards, callouts, badges, stats, quotes | done |
-| widgets.py | Python helpers for interactive elements | done |
-| basic.ipynb | Minimal starter template | done |
-| demo.ipynb | Full example with all components | done |
+### Single File Strategy
+
+All presentation styles live in `rise-only.css`:
+
+```css
+/* Structure (top to bottom): */
+1. Google Fonts import
+2. Fullscreen slide rules
+3. Design tokens (CSS variables) ← CUSTOMIZE HERE
+4. Base reveal styles
+5. Typography
+6. Slide backgrounds (5 types × 2 modes)
+7. Components (cards, badges, callouts, etc.)
+8. Glassmorphism effects
+9. Animations
+10. Utility classes
+11. Code blocks
+12. Jupyter element overrides
+13. Reveal.js controls
+```
+
+### Customization Points
+
+Change these variables at the top of `.reveal {}`:
+
+```css
+/* Primary brand */
+--neova-teal: #007575;      /* ← Change this */
+
+/* Secondary accent */
+--neova-gold: #c9a227;      /* ← Change this */
+
+/* Tertiary/energy */
+--coral: #e86452;           /* ← Change this */
+
+/* Background base (light mode) */
+--bg-base: #f0f4f4;         /* ← Change this */
+
+/* Dark mode colors are derived but can be overridden */
+```
+
+### Theme Switching
+
+Currently: Light mode only
+Needed: Add dark mode toggle
+
+```css
+/* Planned approach */
+.reveal.dark-mode {
+  --bg-base: var(--dark-base);
+  --text-primary: var(--dark-text-primary);
+  /* ... other overrides */
+}
+```
+
+Toggle via class on `.reveal` element or notebook metadata.
+
+---
+
+## Component Status
+
+| Component | Status | Location | Notes |
+|-----------|--------|----------|-------|
+| Slide backgrounds | Working | rise-only.css | 5 types, light mode only |
+| Cards | Working | rise-only.css | Glass variants available |
+| Badges | Working | rise-only.css | primary, accent variants |
+| Callouts | Working | rise-only.css | info, warning, success |
+| Stats | Working | rise-only.css | stat-card, stat-value |
+| Quotes | Working | rise-only.css | Left-bar accent style |
+| Grids | Working | rise-only.css | 2, 3, 4 column |
+| Animations | Working | rise-only.css | Fragment + hover effects |
+| **Dark mode** | **TODO** | — | Need to implement toggle |
+| **Widgets** | **TODO** | widgets.py | Need styled ipywidgets |
+
+---
+
+## Dead Code Inventory
+
+Files that exist but are NOT loaded by notebooks:
+
+| File | Contents | Decision |
+|------|----------|----------|
+| `assets/css/tokens.css` | Design tokens | Merged into rise-only.css |
+| `assets/css/backgrounds.css` | Background effects | Merged into rise-only.css |
+| `assets/css/components.css` | Component styles | Merged into rise-only.css |
+| `assets/css/animations.css` | Keyframes | Merged into rise-only.css |
+| `assets/css/theme.css` | Theme variables | Merged into rise-only.css |
+| `assets/css/jupyter-ui.css` | Jupyter overrides | Not needed (scoped to .reveal) |
+| `templates/rise.css` | Template CSS | May be stale copy |
+| `examples/rise.css` | Example CSS | May be stale copy |
+
+**Action**: After confirming rise-only.css is complete, archive or delete these.
 
 ---
 
@@ -50,15 +135,15 @@ CSS loaded via notebook metadata or RISE custom.css config.
        │                                        │
        ▼                                        ▼
 ┌─────────────┐                         ┌─────────────┐
-│  ipywidgets │                         │  CSS Theme  │
-│  (Python)   │                         │  (styling)  │
+│  ipywidgets │                         │ rise-only   │
+│  (Python)   │                         │    .css     │
 └─────────────┘                         └─────────────┘
 ```
 
-- Cells with `slideshow` metadata become slides
-- Cell types: `slide`, `subslide`, `fragment`, `skip`, `notes`
-- CSS classes applied via cell metadata
-- ipywidgets render in cells, survive slideshow mode
+- Cell 0 loads CSS via `display(HTML('<link ...>'))`
+- Markdown cells with `<div class="slide-*">` get styled
+- `:has()` selectors apply backgrounds to parent RISE sections
+- ipywidgets render in cells, need custom styling (TODO)
 
 ---
 
@@ -66,10 +151,11 @@ CSS loaded via notebook metadata or RISE custom.css config.
 
 | Decision | Rationale | Date |
 |----------|-----------|------|
-| Dark theme default | Modern, reduces eye strain, matches tech aesthetic | 2025-12-15 |
-| ipywidgets over JS | Stay in Python, simpler for users, no build step | 2025-12-15 |
-| CSS-only components | No JS dependencies, works with RISE out of box | 2025-12-15 |
-| Gradient accents | Visual interest without complexity | 2025-12-15 |
+| Single CSS file | Simpler loading, easier to maintain | 2025-12-16 |
+| Light mode default | Safer for varied contexts | 2025-12-16 |
+| :has() selectors | Apply backgrounds to RISE sections | 2025-12-16 |
+| Scoped to .reveal | Jupyter UI stays vanilla | 2025-12-16 |
+| No CSS preprocessor | Keep it simple, no build step | 2025-12-16 |
 
 ---
 
@@ -77,54 +163,41 @@ CSS loaded via notebook metadata or RISE custom.css config.
 
 | Dependency | Purpose | Version |
 |------------|---------|---------|
-| notebook | Classic notebook (RISE incompatible with 7+) | >=6.0,<7.0 |
-| rise | Slideshow extension (deprecated, stable) | ==5.7.1 |
+| notebook | Classic notebook | >=6.0,<7.0 |
+| rise | Slideshow extension | ==5.7.1 |
 | ipywidgets | Interactive widgets | >=7.6,<8.0 |
 
-**Note:** RISE is officially deprecated for classic notebook. Future migration path: `jupyterlab-rise` for JupyterLab 3+.
+**Note**: RISE requires classic notebook (not JupyterLab).
 
 ---
 
-## Theme Spec (from design-vision)
+## Implementation Roadmap
 
-```
-Colors:
-  --bg-dark: #0f0f1a
-  --bg-card: #1e1e2e
-  --accent-indigo: #6366f1
-  --accent-purple: #a855f7
-  --accent-pink: #ec4899
-  --text-primary: #f8fafc
-  --text-muted: #94a3b8
+### Phase 1: Stabilize (Current)
+- [x] Single CSS file consolidation
+- [x] Fluid backgrounds
+- [ ] Fix any remaining visual bugs
+- [ ] Verify all 5 slide types work
 
-Typography:
-  Headings: Inter
-  Code: JetBrains Mono
+### Phase 2: Dark Mode
+- [ ] Add dark mode variables
+- [ ] Create `.reveal.dark-mode` overrides
+- [ ] Test all components in dark mode
+- [ ] Document theme switching
 
-Spacing:
-  Card radius: 12px
-  Button radius: 8px
-```
+### Phase 3: Widgets
+- [ ] Style text input
+- [ ] Style button (primary, secondary)
+- [ ] Style output area
+- [ ] Style dropdown
+- [ ] Create widget demo notebook
 
----
-
-## Open Questions
-
-- CSS injection: custom.css vs notebook metadata vs HTML in markdown cells?
-- Widget styling: pure CSS or custom ipywidgets subclasses?
-
----
-
-## Implementation Order
-
-1. Git init + directory structure + requirements.txt
-2. theme.css (core styles)
-3. components.css (cards, callouts, etc.)
-4. basic.ipynb template with CSS loading
-5. Test in RISE slideshow
-6. widgets.py helpers
-7. Full example notebook
+### Phase 4: Cleanup
+- [ ] Remove dead CSS files
+- [ ] Update templates with latest CSS
+- [ ] Write setup instructions in README
+- [ ] Final visual QA
 
 ---
 
-*Created: 2025-12-15*
+*Last updated: 2025-12-16*

@@ -1,34 +1,37 @@
 # State
 
 ## Focus
-RISE presentation styling — fluid backgrounds, consistent components, bug-free UI.
+Recalibrated vision — building a personal ML/AI workshop toolkit with dark/light modes and styled widgets.
 
 ## Threads
 | Thread | Status | Notes |
 |--------|--------|-------|
-| Fluid backgrounds | active | Fixed padding reset, needs browser test to confirm |
-| Component styling | active | Badge, glass, cards working — need visual QA |
-| Vanilla Jupyter fix | done | Scoped all CSS to `.reveal` |
+| Vision recalibration | done | NORTH_STAR + BLUEPRINT updated |
+| Fluid backgrounds | active | CSS fixed, needs browser verification |
+| Dark mode | pending | Next major feature |
+| Widget styling | pending | After dark mode |
+| Dead code cleanup | pending | After stabilization |
 
 ## Last Session
 2025-12-16
-- Fixed fluid background issue — reset padding on parent RISE sections
-- Converted slide containers from `<section>` to `<div>` to avoid RISE wrapping confusion
-- Updated CSS selectors: backgrounds on parent, content containers transparent
-- Increased padding to 60px/80px for better content breathing room
+- Conducted vision analysis — identified gaps between original design and current state
+- Created NORTH_STAR.md — defined "done when" criteria, constraints, scope
+- Updated BLUEPRINT.md — documented CSS architecture, dead code inventory, roadmap
+- Clarified: personal toolkit, CSS + ipywidgets, two theme modes, customizable
 
 ## Next
-1. **Test in browser** — verify backgrounds fill viewport edge-to-edge
-2. **Visual QA** — check all 4 slides for consistency, alignment, component rendering
-3. **Fix any remaining issues** — cell borders, markdown-in-HTML rendering
+1. **Test current slides in browser** — verify fluid backgrounds work
+2. **Fix any visual bugs found** — complete Phase 1 stabilization
+3. **Implement dark mode** — Phase 2
 
 ## Known Issues
-- Markdown inside HTML divs may not render (h2, lists in content slides) — needs testing
-- Glass effect may need tuning on light backgrounds
+- Markdown inside HTML divs may not render correctly
+- Glass effects may need tuning
+- Dead CSS files still present (documented, cleanup pending)
 
 ## Parking Lot
 | Item | Context |
 |------|---------|
-| jupyterlab-rise migration | Future path for modern Jupyter stack |
-| Widget styling | CSS for ipywidgets specifics |
-| Global custom.css | Backed up to ~/.jupyter/custom/custom.css.bak |
+| jupyterlab-rise migration | Future path for modern Jupyter |
+| Progress indicator widget | Nice-to-have, low priority |
+| Animated gradient backgrounds | May add later for title slides |
