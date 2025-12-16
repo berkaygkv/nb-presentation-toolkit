@@ -254,6 +254,10 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  /* Prevent clipping on descenders and large text */
+  display: inline-block;
+  padding-bottom: 0.1em;
+  line-height: 1.2;
 }
 
 /* ==========================================================================
@@ -381,10 +385,34 @@
    COMPONENTS
    ========================================================================== */
 
-/* Grid Layouts */
-.reveal .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-.reveal .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-.reveal .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+/* Grid Layouts — equal height children */
+.reveal .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.reveal .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.reveal .grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* Grid children should fill height */
+.reveal .grid-2 > *,
+.reveal .grid-3 > *,
+.reveal .grid-4 > * {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
 
 /* Cards */
 .reveal .card {
@@ -420,13 +448,20 @@
   padding: 1.5rem;
   text-align: center;
   box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
 }
 
 .reveal .stat-value {
-  font-size: 2.5em;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--neova-teal);
   line-height: 1.2;
+  word-break: keep-all;
+  white-space: nowrap;
 }
 
 .reveal .stat-value.gradient {
@@ -492,18 +527,50 @@
   color: #1a1a1a;
 }
 
-/* Steps */
+/* Steps Container */
+.reveal .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.reveal .step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
 .reveal .step-number {
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
   border-radius: 50%;
   background: var(--neova-teal);
   color: white;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.reveal .step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.reveal .step-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.reveal .step-description {
+  font-size: 1rem;
+  color: var(--text-secondary);
 }
 
 /* Quote */
