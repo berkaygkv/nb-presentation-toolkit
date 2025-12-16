@@ -31,8 +31,9 @@ Thumbs.db
 *.log
 logs/
 
-# Claude Code local settings (keep .claude/ tracked except local settings)
-.claude/settings.local.json
+# Claude Code (internal development workflow)
+.claude/
+CLAUDE.md
 
 # Jupyter
 .ipynb_checkpoints/

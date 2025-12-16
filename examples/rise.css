@@ -805,6 +805,12 @@
   display: none !important;
 }
 
+/* Show code input when cell has 'show-code' class (added via JS from tag) */
+.reveal .cell.show-code .input,
+.reveal .cell.show-code .input_area {
+  display: block !important;
+}
+
 .reveal .output_wrapper,
 .reveal .output,
 .reveal .output_area,
