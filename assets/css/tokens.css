@@ -1,0 +1,275 @@
+/* ==========================================================================
+   NEOVA SIGORTA DESIGN TOKENS
+   CSS Custom Properties for the entire design system
+   ========================================================================== */
+
+:root {
+  /* ========== PRIMARY: NEOVA TEAL ========== */
+  --neova-teal-50: #e6f3f3;
+  --neova-teal-100: #b3dada;
+  --neova-teal-200: #80c1c1;
+  --neova-teal-300: #4da8a8;
+  --neova-teal-400: #269090;
+  --neova-teal: #007575;
+  --neova-teal-600: #006565;
+  --neova-teal-700: #005555;
+  --neova-teal-800: #004545;
+  --neova-teal-900: #003535;
+
+  /* ========== SECONDARY: GOLD ========== */
+  --neova-gold-50: #fcf8e8;
+  --neova-gold-100: #f5ebc4;
+  --neova-gold-200: #eddd9d;
+  --neova-gold-300: #e5ce75;
+  --neova-gold: #c9a227;
+  --neova-gold-600: #b8941f;
+  --neova-gold-700: #9a7a18;
+  --neova-gold-800: #7c6213;
+  --neova-gold-900: #5e4a0e;
+
+  /* ========== TERTIARY: CORAL ========== */
+  --coral-50: #fff5f3;
+  --coral-100: #ffe4df;
+  --coral-200: #ffc9bf;
+  --coral-300: #ffa798;
+  --coral-400: #ff8570;
+  --coral: #e86452;
+  --coral-600: #d04a38;
+  --coral-700: #b03020;
+
+  /* ========== NEUTRAL: SLATE ========== */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* ========== DEEP NAVY ========== */
+  --navy-50: #eff6ff;
+  --navy-100: #dbeafe;
+  --navy: #1e3a5f;
+  --navy-700: #162d4d;
+  --navy-800: #0f1f36;
+  --navy-900: #071020;
+
+  /* ========== SEMANTIC COLORS ========== */
+  --success-50: #ecfdf5;
+  --success-100: #d1fae5;
+  --success-200: #a7f3d0;
+  --success: #10b981;
+  --success-600: #059669;
+  --success-700: #047857;
+
+  --warning-50: #fffbeb;
+  --warning-100: #fef3c7;
+  --warning-200: #fde68a;
+  --warning: #f59e0b;
+  --warning-600: #d97706;
+  --warning-700: #b45309;
+
+  --error-50: #fef2f2;
+  --error-100: #fee2e2;
+  --error-200: #fecaca;
+  --error: #ef4444;
+  --error-600: #dc2626;
+  --error-700: #b91c1c;
+
+  --info: var(--neova-teal);
+  --info-50: var(--neova-teal-50);
+  --info-100: var(--neova-teal-100);
+
+  /* ========== LIGHT MODE BACKGROUNDS ========== */
+  --bg-base: #f0f4f4;
+  --bg-surface: #e8eeee;
+  --bg-card: #ffffff;
+  --bg-elevated: #f8fafa;
+  --bg-overlay: #ffffff;
+
+  /* ========== LIGHT MODE TEXT ========== */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+
+  /* ========== LIGHT MODE BORDERS ========== */
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
+  --border-accent: var(--neova-teal);
+
+  /* ========== DARK MODE BACKGROUNDS ========== */
+  --dark-base: #0a1214;
+  --dark-surface: #0f1a1c;
+  --dark-elevated: #142224;
+  --dark-overlay: #1a2c2e;
+  --dark-highlight: #203638;
+
+  /* ========== DARK MODE TEXT ========== */
+  --dark-text-primary: #f0f4f4;
+  --dark-text-secondary: #a8b8ba;
+  --dark-text-muted: #6b8082;
+  --dark-text-dim: #4a5c5e;
+
+  /* ========== DARK MODE BORDERS ========== */
+  --dark-border-subtle: #1e2e30;
+  --dark-border-default: #2a3c3e;
+  --dark-border-strong: #3a4c4e;
+  --dark-border-accent: var(--neova-teal-400);
+
+  /* ========== DARK MODE BRAND ADJUSTMENTS ========== */
+  --dark-teal: #00a0a0;
+  --dark-gold: #e0b82f;
+
+  /* ========== GRADIENTS ========== */
+  --gradient-teal: linear-gradient(135deg, var(--neova-teal), var(--neova-teal-400));
+  --gradient-brand: linear-gradient(135deg, var(--neova-teal), var(--neova-gold));
+  --gradient-warm: linear-gradient(135deg, var(--neova-gold), var(--coral));
+  --gradient-cool: linear-gradient(135deg, var(--neova-teal), var(--navy));
+  --gradient-subtle: linear-gradient(135deg, var(--neova-teal-50), transparent);
+
+  /* ========== TYPOGRAPHY ========== */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+  --text-5xl: 3.815rem;
+
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* ========== SPACING (8px Grid) ========== */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ========== BORDER RADIUS ========== */
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ========== SHADOWS (Light Mode) ========== */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  /* Glow Shadows */
+  --shadow-glow-teal: 0 0 20px rgba(0, 117, 117, 0.25);
+  --shadow-glow-gold: 0 0 20px rgba(201, 162, 39, 0.25);
+  --shadow-glow-coral: 0 0 20px rgba(232, 100, 82, 0.25);
+
+  /* ========== TRANSITIONS ========== */
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
+
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ========== Z-INDEX SCALE ========== */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+
+  /* ========== LEGACY ALIASES ========== */
+  /* For backward compatibility with existing components */
+  --accent-primary: var(--neova-teal);
+  --accent-primary-light: var(--neova-teal-400);
+  --accent-primary-dark: var(--neova-teal-700);
+  --accent-secondary: var(--neova-gold);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --shadow-card: var(--shadow-md);
+  --bg-dark: var(--dark-base);
+}
+
+/* ========== DARK MODE OVERRIDES ========== */
+/* Apply with .dark class on body or html */
+.dark {
+  --bg-base: var(--dark-base);
+  --bg-surface: var(--dark-surface);
+  --bg-card: var(--dark-elevated);
+  --bg-elevated: var(--dark-overlay);
+  --bg-overlay: var(--dark-highlight);
+
+  --text-primary: var(--dark-text-primary);
+  --text-secondary: var(--dark-text-secondary);
+  --text-muted: var(--dark-text-muted);
+  --text-dim: var(--dark-text-dim);
+
+  --border-subtle: var(--dark-border-subtle);
+  --border-default: var(--dark-border-default);
+  --border-strong: var(--dark-border-strong);
+  --border-accent: var(--dark-border-accent);
+
+  --neova-teal: var(--dark-teal);
+  --neova-gold: var(--dark-gold);
+
+  /* Adjusted shadows for dark mode */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+
+  --shadow-glow-teal: 0 0 25px rgba(0, 160, 160, 0.35);
+  --shadow-glow-gold: 0 0 25px rgba(224, 184, 47, 0.35);
+}
+
+/* ========== ACCESSIBILITY: REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,723 @@
+/* ==========================================================================
+   RISE-ONLY STYLESHEET
+
+   All styles scoped to .reveal — Jupyter UI stays completely vanilla.
+   This file is INERT until RISE slideshow mode activates.
+   ========================================================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ==========================================================================
+   FULLSCREEN SLIDES — PowerPoint-style full bleed
+   ========================================================================== */
+
+/* Make slides fill entire viewport */
+.reveal {
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+.reveal .slides {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Individual slides fill entire viewport */
+.reveal .slides > section {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  box-sizing: border-box !important;
+  top: 0 !important;
+}
+
+/* Nested slides (subslides) */
+.reveal .slides > section > section {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  box-sizing: border-box !important;
+}
+
+/* Hide Jupyter UI elements in slideshow */
+.rise-enabled #header,
+.rise-enabled #menubar,
+.rise-enabled .navbar {
+  display: none !important;
+}
+
+/* ==========================================================================
+   DESIGN TOKENS — Scoped to .reveal
+   ========================================================================== */
+
+.reveal {
+  /* ========== BRAND COLORS ========== */
+  --neova-teal-50: #e6f3f3;
+  --neova-teal-100: #b3dada;
+  --neova-teal-200: #80c1c1;
+  --neova-teal-300: #4da8a8;
+  --neova-teal-400: #269090;
+  --neova-teal: #007575;
+  --neova-teal-600: #006565;
+  --neova-teal-700: #005555;
+  --neova-teal-800: #004545;
+  --neova-teal-900: #003535;
+
+  --neova-gold-50: #fcf8e8;
+  --neova-gold-100: #f5ebc4;
+  --neova-gold-200: #eddd9d;
+  --neova-gold-300: #e5ce75;
+  --neova-gold: #c9a227;
+  --neova-gold-600: #b8941f;
+  --neova-gold-700: #9a7a18;
+
+  --coral-50: #fff5f3;
+  --coral: #e86452;
+  --coral-600: #d04a38;
+
+  --navy: #1e3a5f;
+
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* ========== SEMANTIC COLORS ========== */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  /* ========== LIGHT MODE ========== */
+  --bg-base: #f0f4f4;
+  --bg-surface: #e8eeee;
+  --bg-card: #ffffff;
+  --bg-elevated: #f8fafa;
+
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+
+  /* ========== DARK MODE COLORS ========== */
+  --dark-base: #0a1214;
+  --dark-surface: #0f1a1c;
+  --dark-elevated: #142224;
+  --dark-text-primary: #f0f4f4;
+  --dark-text-secondary: #a8b8ba;
+  --dark-text-muted: #6b8082;
+  --dark-teal: #00a0a0;
+  --dark-gold: #e0b82f;
+  --dark-border-subtle: #1e2e30;
+
+  /* ========== GRADIENTS ========== */
+  --gradient-teal: linear-gradient(135deg, var(--neova-teal), var(--neova-teal-400));
+  --gradient-brand: linear-gradient(135deg, var(--neova-teal), var(--neova-gold));
+  --gradient-warm: linear-gradient(135deg, var(--neova-gold), var(--coral));
+
+  /* ========== TYPOGRAPHY ========== */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+
+  /* ========== SPACING ========== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* ========== RADIUS ========== */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* ========== SHADOWS ========== */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-glow-teal: 0 0 20px rgba(0, 117, 117, 0.25);
+  --shadow-glow-gold: 0 0 20px rgba(201, 162, 39, 0.25);
+
+  /* ========== TIMING ========== */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ==========================================================================
+   BASE REVEAL STYLES
+   ========================================================================== */
+
+.reveal {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.reveal .slides {
+  background: var(--bg-base);
+}
+
+.reveal .slides section {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  text-align: left;
+  padding: 48px 72px;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.reveal h1 {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+}
+
+.reveal h2 {
+  font-size: var(--text-2xl);
+  border-bottom: 4px solid var(--neova-teal);
+  padding-bottom: var(--space-2);
+  display: inline-block;
+}
+
+.reveal h3 {
+  font-size: var(--text-xl);
+}
+
+.reveal p, .reveal li {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.reveal .lead {
+  font-size: var(--text-xl);
+  color: var(--text-secondary);
+}
+
+.reveal .muted { color: var(--text-muted); }
+.reveal .caption { font-size: var(--text-xs); color: var(--text-dim); }
+
+.reveal .text-teal, .reveal .brand-text { color: var(--neova-teal); }
+.reveal .text-gold, .reveal .brand-text-gold { color: var(--neova-gold); }
+.reveal .text-coral { color: var(--coral); }
+.reveal .text-navy { color: var(--navy); }
+
+.reveal .gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   SLIDE BACKGROUNDS
+   ========================================================================== */
+
+/* When section classes are used directly OR nested inside reveal's sections */
+.reveal .slides section.slide-title,
+.reveal .slides section:has(.slide-title) {
+  background:
+    radial-gradient(ellipse at 10% 90%, rgba(0, 117, 117, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 10%, rgba(201, 162, 39, 0.10) 0%, transparent 50%),
+    linear-gradient(135deg, #f0f4f4 0%, #ffffff 100%) !important;
+}
+
+.reveal .slides section.slide-content,
+.reveal .slides section:has(.slide-content) {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(0, 117, 117, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #f8fafa 0%, #f0f4f4 100%) !important;
+}
+
+.reveal .slides section.slide-data,
+.reveal .slides section:has(.slide-data) {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafa 100%) !important;
+}
+
+.reveal .slides section.slide-quote,
+.reveal .slides section:has(.slide-quote) {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 60%),
+    linear-gradient(135deg, #f0f4f4 0%, #ffffff 100%) !important;
+}
+
+.reveal .slides section.slide-cta,
+.reveal .slides section:has(.slide-cta) {
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(0, 117, 117, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #f0f4f4 0%, #e8eeee 100%) !important;
+}
+
+/* Make nested section/div elements fill parent for proper centering */
+.reveal .slides section .slide-title,
+.reveal .slides section .slide-content,
+.reveal .slides section .slide-data,
+.reveal .slides section .slide-quote,
+.reveal .slides section .slide-cta {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 72px;
+  box-sizing: border-box;
+}
+
+/* Hide Jupyter cell borders/indicators in slideshow */
+.reveal .cell {
+  border: none !important;
+  border-left: none !important;
+  box-shadow: none !important;
+}
+
+.reveal .cell.selected,
+.reveal .cell.selected::before,
+.reveal .cell::before {
+  border: none !important;
+  border-left: none !important;
+  background: transparent !important;
+}
+
+/* Hide any cell prompt/indicator bars */
+.reveal .cell .prompt,
+.reveal .cell .input_prompt,
+.reveal .cell .output_prompt {
+  display: none !important;
+}
+
+/* Dark mode slides */
+.reveal .slides section.dark {
+  background: var(--dark-base);
+  color: var(--dark-text-primary);
+}
+
+.reveal .slides section.dark h1,
+.reveal .slides section.dark h2,
+.reveal .slides section.dark h3,
+.reveal .slides section.dark p,
+.reveal .slides section.dark li {
+  color: var(--dark-text-primary);
+}
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+
+/* Grid Layouts */
+.reveal .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.reveal .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.reveal .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+/* Cards */
+.reveal .card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.reveal .card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.reveal .card-header {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.reveal .card-body {
+  color: var(--text-secondary);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+/* Stat Cards */
+.reveal .stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.reveal .stat-value {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--neova-teal);
+  line-height: 1.2;
+}
+
+.reveal .stat-value.gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.reveal .stat-label {
+  font-size: 0.9em;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Callouts */
+.reveal .callout {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-left: 4px solid var(--neova-teal);
+}
+
+.reveal .callout-header {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--neova-teal);
+}
+
+.reveal .callout-body {
+  color: var(--text-secondary);
+  font-size: 0.95em;
+}
+
+.reveal .callout.warning { border-left-color: var(--warning); }
+.reveal .callout.warning .callout-header { color: var(--warning); }
+.reveal .callout.success { border-left-color: var(--success); }
+.reveal .callout.success .callout-header { color: var(--success); }
+
+/* Badges */
+.reveal .badge {
+  display: inline-block;
+  padding: 0.25em 0.75em;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.reveal .badge.primary {
+  background: var(--neova-teal);
+  color: white;
+}
+
+.reveal .badge.accent {
+  background: var(--neova-gold);
+  color: #1a1a1a;
+}
+
+/* Steps */
+.reveal .step-number {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--neova-teal);
+  color: white;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Quote */
+.reveal .quote {
+  background: var(--bg-card);
+  border-left: 4px solid var(--neova-teal);
+  padding: 1.5rem 2rem;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.reveal .quote-text {
+  font-size: 1.2em;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.reveal .quote-author {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+/* ==========================================================================
+   GLASSMORPHISM
+   ========================================================================== */
+
+.reveal .glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.reveal .glass-teal {
+  background: rgba(0, 117, 117, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 117, 117, 0.2);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 117, 117, 0); }
+  50% { box-shadow: 0 0 24px 6px rgba(0, 117, 117, 0.3); }
+}
+
+@keyframes glow-pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+  50% { box-shadow: 0 0 24px 6px rgba(201, 162, 39, 0.3); }
+}
+
+@keyframes shine-sweep {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* Fragment Animations */
+.reveal .slides section .fragment {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+}
+
+.reveal .slides section .fragment.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.reveal .slides section .fragment.fade-up {
+  transform: translateY(32px);
+}
+
+.reveal .slides section .fragment.fade-up.visible {
+  transform: translateY(0);
+}
+
+.reveal .slides section .fragment.scale-in {
+  transform: scale(0.85);
+}
+
+.reveal .slides section .fragment.scale-in.visible {
+  transform: scale(1);
+}
+
+/* Hover Effects */
+.reveal .hover-lift {
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.reveal .hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.reveal .hover-glow:hover {
+  box-shadow: var(--shadow-glow-teal);
+}
+
+.reveal .hover-glow-gold:hover {
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.reveal .hover-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal .hover-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-20deg);
+  transition: left 0s;
+  pointer-events: none;
+}
+
+.reveal .hover-shine:hover::after {
+  left: 150%;
+  transition: left 600ms var(--ease-out);
+}
+
+/* Stagger */
+.reveal .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.reveal .stagger-children > *:nth-child(2) { animation-delay: 75ms; }
+.reveal .stagger-children > *:nth-child(3) { animation-delay: 150ms; }
+.reveal .stagger-children > *:nth-child(4) { animation-delay: 225ms; }
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+
+.reveal .flex { display: flex; }
+.reveal .flex-col { flex-direction: column; }
+.reveal .items-center { align-items: center; }
+.reveal .justify-center { justify-content: center; }
+.reveal .justify-between { justify-content: space-between; }
+.reveal .justify-around { justify-content: space-around; }
+.reveal .gap-3 { gap: var(--space-3); }
+.reveal .gap-4 { gap: var(--space-4); }
+.reveal .gap-6 { gap: var(--space-6); }
+
+.reveal .text-center { text-align: center; }
+.reveal .mt-4 { margin-top: var(--space-4); }
+.reveal .mt-6 { margin-top: var(--space-6); }
+.reveal .mt-8 { margin-top: var(--space-8); }
+.reveal .mb-4 { margin-bottom: var(--space-4); }
+.reveal .mb-6 { margin-bottom: var(--space-6); }
+
+/* ==========================================================================
+   CODE BLOCKS
+   ========================================================================== */
+
+.reveal pre {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid var(--neova-teal);
+}
+
+.reveal code {
+  font-family: var(--font-code);
+  font-size: 0.85em;
+}
+
+.reveal p code, .reveal li code {
+  background: var(--bg-elevated);
+  padding: 0.2em 0.5em;
+  border-radius: var(--radius-xs);
+  color: var(--neova-teal);
+}
+
+/* ==========================================================================
+   LISTS
+   ========================================================================== */
+
+.reveal ul, .reveal ol { margin-left: var(--space-4); }
+.reveal li { margin-bottom: var(--space-2); }
+.reveal ul li::marker { color: var(--neova-teal); }
+.reveal ol li::marker { color: var(--neova-gold); font-weight: 600; }
+
+/* ==========================================================================
+   LINKS
+   ========================================================================== */
+
+.reveal a {
+  color: var(--neova-teal);
+  text-decoration: none;
+  transition: color var(--duration-fast);
+}
+
+.reveal a:hover {
+  color: var(--neova-teal-400);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   HIDE JUPYTER ELEMENTS IN SLIDESHOW
+   ========================================================================== */
+
+.reveal .cell,
+.reveal .code_cell,
+.reveal .text_cell {
+  background: transparent !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.reveal .input,
+.reveal .input_area,
+.reveal .prompt {
+  display: none !important;
+}
+
+.reveal .output_wrapper,
+.reveal .output,
+.reveal .output_area,
+.reveal .output_subarea {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ==========================================================================
+   REVEAL.JS CONTROLS
+   ========================================================================== */
+
+.reveal .controls { color: var(--neova-teal); }
+.reveal .controls button { color: var(--neova-teal); opacity: 0.6; }
+.reveal .controls button:hover { opacity: 1; }
+
+.reveal .progress { background: rgba(0, 117, 117, 0.1); height: 4px; }
+.reveal .progress span { background: var(--neova-teal); }
